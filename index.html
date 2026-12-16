@@ -35,7 +35,7 @@ a{color:#0b57d0;text-decoration:none;margin-right:12px}
 const colors={'음식점':'#d93025','카페·간식':'#188038','쇼핑':'#1a73e8','구경거리':'#9334e6'};
 let places=[],markers=[],filter='전체';
 const map=L.map('map').setView([34.678,135.502],12);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',subdomains:'abcd',maxZoom:20}).addTo(map);
 function render(){
   markers.forEach(m=>map.removeLayer(m));markers=[];
   const shown=places.filter(p=>filter==='전체'||p.category===filter);
