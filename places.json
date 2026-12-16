@@ -373,7 +373,8 @@
    "lng": 135.4995,
    "google_maps": "https://www.google.com/maps/search/?api=1&query=Sushi+Sakaba+Maguro+Ittetsu+DD+House+Umeda+Osaka",
    "source": "https://www.instagram.com/reel/DfE9QE4zjP0/",
-   "note": "월~토 17:00~새벽 4:30, 일·공휴일 17:00~23:30 (저녁만)"
+   "note": "월~토 17:00~새벽 4:30, 일·공휴일 17:00~23:30 (저녁만)",
+   "is_new": true
   },
   {
    "country": "일본",
@@ -388,7 +389,8 @@
    "lng": 135.511358,
    "google_maps": "https://www.google.com/maps/search/?api=1&query=Uoi+Tengo+5-5-5+Tenjinbashi+Osaka",
    "source": "https://www.instagram.com/reel/Df8W3SGNR19/",
-   "note": "11:00~15:00, 17:00~21:00 / 포장 10:00~21:00"
+   "note": "11:00~15:00, 17:00~21:00 / 포장 10:00~21:00",
+   "is_new": true
   },
   {
    "country": "일본",
@@ -403,9 +405,10 @@
    "lng": 135.50108,
    "google_maps": "https://www.google.com/maps/search/?api=1&query=Osaka+Kaisendon+Murakami+3-7-23+Namba+Osaka",
    "source": "https://www.instagram.com/reel/DdlsX_zxNz1/",
-   "note": "10:00~20:00, 수요일 휴무 정보 있음 (일부 출처는 무휴)"
+   "note": "10:00~20:00, 수요일 휴무 정보 있음 (일부 출처는 무휴)",
+   "is_new": true
   }
  ],
  "title": "일본 여행 지도",
- "updated_at": "2026-12-17 08:50"
+ "updated_at": "2026-12-17 08:54"
 }
