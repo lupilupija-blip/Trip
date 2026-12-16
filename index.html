@@ -17,6 +17,7 @@ button.active{background:#222;color:#fff}
 #map .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;z-index:1}
 .pin{width:18px;height:18px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer;padding:0}
 .pin:hover,.pin:focus-visible{transform:scale(1.2);outline:2px solid #222}
+.pin.star{width:26px;height:26px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:24px;line-height:26px;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .maplibregl-popup-content{font-family:system-ui,-apple-system,sans-serif;line-height:1.45;max-width:260px}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:12px 20px 28px}
 .card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:14px;cursor:pointer}
@@ -35,6 +36,7 @@ a{color:#0b57d0;text-decoration:none;margin-right:12px}
 <span><i style="background:#188038"></i> 카페·간식</span>
 <span><i style="background:#1a73e8"></i> 쇼핑</span>
 <span><i style="background:#9334e6"></i> 구경거리</span>
+<span>★ 영은이 추가 · ● 내가 추가</span>
 </div>
 <div id="map" aria-label="오사카 여행 가게 지도"><div class="loading">지도 불러오는 중…</div></div>
 <main id="list"></main>
@@ -61,9 +63,11 @@ function render(){
   shown.forEach(p=>{
     if(!map)return;
     const el=document.createElement('button');
-    el.className='pin';
+    const star=p.added_by==='0.0_eun_';
+    el.className='pin'+(star?' star':'');
+    if(star)el.textContent='★';
     el.type='button';
-    el.style.background=colors[p.category]||'#666';
+    if(star)el.style.color=colors[p.category]||'#666';else el.style.background=colors[p.category]||'#666';
     el.setAttribute('aria-label',p.name);
     const popup=new maplibregl.Popup({offset:14}).setHTML(
       `<b>${esc(p.name)}</b><br>${esc(p.category)} · ${esc(p.area)}<br>${esc(p.summary)}`+
