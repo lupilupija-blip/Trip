@@ -13,7 +13,9 @@ button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:7px 14p
 button.active{background:#222;color:#fff}
 #map{height:55vh;margin:8px 20px;border-radius:14px;z-index:0}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:12px 20px 28px}
-.card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:14px}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:14px;cursor:pointer}
+.card.on{outline:2px solid #222}
+.note{background:#fef7e0;border-radius:8px;padding:8px 10px;font-size:13px}
 .cat{font-size:12px;font-weight:700}.area{color:#777;font-size:13px}
 .card h2{font-size:17px;margin:6px 0}.card p{margin:6px 0;line-height:1.45}
 a{color:#0b57d0;text-decoration:none;margin-right:12px}
@@ -41,21 +43,32 @@ function render(){
   const shown=places.filter(p=>filter==='전체'||p.category===filter);
   shown.forEach(p=>{
     const m=L.circleMarker([p.lat,p.lng],{radius:9,color:'#fff',weight:2,fillColor:colors[p.category]||'#666',fillOpacity:1})
-      .addTo(map).bindPopup(`<b>${p.name}</b><br>${p.category} · ${p.area}<br>${p.summary}<br><a href="${p.google_maps}" target="_blank" rel="noopener">구글지도</a>`);
+      .addTo(map).bindPopup(`<b>${p.name}</b><br>${p.category} · ${p.area}<br>${p.summary}${p.note?`<br>⚠ ${p.note}`:''}<br><a href="${p.google_maps}" target="_blank" rel="noopener">구글지도</a>`);
     markers.push(m);
   });
   if(markers.length)map.fitBounds(L.featureGroup(markers).getBounds().pad(0.12));
-  document.getElementById('list').innerHTML=shown.map(p=>`
-    <article class="card">
+  document.getElementById('list').innerHTML=shown.map((p,i)=>`
+    <article class="card" data-i="${i}">
       <div class="cat" style="color:${colors[p.category]||'#666'}">${p.category}</div>
       <h2>${p.name}</h2><div class="area">${p.area} · ${p.address}</div>
       <p>${p.summary}</p>
+      ${p.note?`<p class="note">⚠ ${p.note}</p>`:''}
       <a href="${p.google_maps}" target="_blank" rel="noopener">구글지도</a>
       ${p.source?`<a href="${p.source}" target="_blank" rel="noopener">원본 링크</a>`:''}
     </article>`).join('');
+  document.querySelectorAll('.card').forEach(card=>{
+    card.onclick=e=>{
+      if(e.target.tagName==='A')return;
+      const i=+card.dataset.i;
+      document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c===card));
+      map.flyTo([shown[i].lat,shown[i].lng],15);
+      markers[i].openPopup();
+      document.getElementById('map').scrollIntoView({behavior:'smooth'});
+    };
+  });
   document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b.textContent===filter));
 }
-fetch('places.json').then(r=>r.json()).then(data=>{
+fetch('places.json?v='+Date.now()).then(r=>r.json()).then(data=>{
   places=data.places;
   document.getElementById('meta').textContent=`총 ${places.length}곳 · 업데이트 ${data.updated_at}`;
   ['전체','음식점','카페·간식','쇼핑','구경거리'].forEach(c=>{
