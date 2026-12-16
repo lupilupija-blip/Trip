@@ -123,10 +123,9 @@ function render(){
   document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b.textContent===filter));
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.cat===listTab));
 }
-fetch('places.json?v='+Date.now()).then(r=>{
-  if(!r.ok)throw new Error(r.status);
-  return r.json();
-}).then(data=>{
+fetch('https://api.github.com/repos/lupilupija-blip/Trip/contents/places.json?ref=main&t='+Date.now(),{headers:{'Accept':'application/vnd.github.raw+json'},cache:'no-store'})
+.then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+.catch(()=>fetch('places.json?v='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})).then(data=>{
   places=data.places;
   document.getElementById('meta').textContent=`총 ${places.length}곳 · 업데이트 ${data.updated_at}`;
   ['전체','음식점','카페·간식','쇼핑','구경거리','마트'].forEach(c=>{
