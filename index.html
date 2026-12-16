@@ -36,13 +36,14 @@ a{color:#0b57d0;text-decoration:none;margin-right:12px}
 <span><i style="background:#188038"></i> 카페·간식</span>
 <span><i style="background:#1a73e8"></i> 쇼핑</span>
 <span><i style="background:#9334e6"></i> 구경거리</span>
+<span><i style="background:#e8710a"></i> 마트</span>
 <span>★ 영은이 추가 · ● 내가 추가</span>
 </div>
 <div id="map" aria-label="오사카 여행 가게 지도"><div class="loading">지도 불러오는 중…</div></div>
 <main id="list"></main>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
-const colors={'음식점':'#d93025','카페·간식':'#188038','쇼핑':'#1a73e8','구경거리':'#9334e6'};
+const colors={'음식점':'#d93025','카페·간식':'#188038','쇼핑':'#1a73e8','구경거리':'#9334e6','마트':'#e8710a'};
 const who=id=>id==='0.0_eun_'?'영은':id==='diodiode'?'diodiode':'인영';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let places=[],markers=[],filter='전체',map=null;
@@ -111,7 +112,7 @@ fetch('places.json?v='+Date.now()).then(r=>{
 }).then(data=>{
   places=data.places;
   document.getElementById('meta').textContent=`총 ${places.length}곳 · 업데이트 ${data.updated_at}`;
-  ['전체','음식점','카페·간식','쇼핑','구경거리'].forEach(c=>{
+  ['전체','음식점','카페·간식','쇼핑','구경거리','마트'].forEach(c=>{
     const b=document.createElement('button');b.type='button';b.textContent=c;
     b.onclick=()=>{filter=c;render()};document.getElementById('filters').appendChild(b);
   });
