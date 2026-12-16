@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일본 여행 지도</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;color:#222;background:#fafafa}
+header{padding:16px 20px 8px}h1{margin:0;font-size:24px}.sub{color:#666;margin-top:4px}
+#filters{padding:8px 20px;display:flex;gap:8px;flex-wrap:wrap}
+button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+button.active{background:#222;color:#fff}
+#map{height:55vh;margin:8px 20px;border-radius:14px;z-index:0}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:12px 20px 28px}
+.card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:14px}
+.cat{font-size:12px;font-weight:700}.area{color:#777;font-size:13px}
+.card h2{font-size:17px;margin:6px 0}.card p{margin:6px 0;line-height:1.45}
+a{color:#0b57d0;text-decoration:none;margin-right:12px}
+</style>
+</head>
+<body>
+<header><h1>일본 여행 지도</h1><div class="sub" id="meta">불러오는 중…</div></header>
+<div id="filters"></div>
+<div style="padding:0 20px 4px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px">
+<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d93025"></i> 음식점</span>
+<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#188038"></i> 카페·간식</span>
+<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#1a73e8"></i> 쇼핑</span>
+<span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#9334e6"></i> 구경거리</span>
+</div>
+<div id="map"></div>
+<main id="list"></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const colors={'음식점':'#d93025','카페·간식':'#188038','쇼핑':'#1a73e8','구경거리':'#9334e6'};
+let places=[],markers=[],filter='전체';
+const map=L.map('map').setView([34.678,135.502],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+function render(){
+  markers.forEach(m=>map.removeLayer(m));markers=[];
+  const shown=places.filter(p=>filter==='전체'||p.category===filter);
+  shown.forEach(p=>{
+    const m=L.circleMarker([p.lat,p.lng],{radius:9,color:'#fff',weight:2,fillColor:colors[p.category]||'#666',fillOpacity:1})
+      .addTo(map).bindPopup(`<b>${p.name}</b><br>${p.category} · ${p.area}<br>${p.summary}<br><a href="${p.google_maps}" target="_blank" rel="noopener">구글지도</a>`);
+    markers.push(m);
+  });
+  if(markers.length)map.fitBounds(L.featureGroup(markers).getBounds().pad(0.12));
+  document.getElementById('list').innerHTML=shown.map(p=>`
+    <article class="card">
+      <div class="cat" style="color:${colors[p.category]||'#666'}">${p.category}</div>
+      <h2>${p.name}</h2><div class="area">${p.area} · ${p.address}</div>
+      <p>${p.summary}</p>
+      <a href="${p.google_maps}" target="_blank" rel="noopener">구글지도</a>
+      ${p.source?`<a href="${p.source}" target="_blank" rel="noopener">원본 링크</a>`:''}
+    </article>`).join('');
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b.textContent===filter));
+}
+fetch('places.json').then(r=>r.json()).then(data=>{
+  places=data.places;
+  document.getElementById('meta').textContent=`총 ${places.length}곳 · 업데이트 ${data.updated_at}`;
+  ['전체','음식점','카페·간식','쇼핑','구경거리'].forEach(c=>{
+    const b=document.createElement('button');b.textContent=c;
+    b.onclick=()=>{filter=c;render()};document.getElementById('filters').appendChild(b);
+  });
+  render();
+}).catch(()=>{document.getElementById('meta').textContent='places.json을 불러오지 못했어요.'});
+</script>
+</body>
+</html>
