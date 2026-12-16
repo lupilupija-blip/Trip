@@ -217,6 +217,32 @@
    "source": "https://www.instagram.com/reel/DcAfaguAt5G/",
    "note": "11:00~22:00",
    "added_by": "0.0_eun_"
+  },
+  {
+   "name": "슈퍼 마루하치 난바점",
+   "category": "마트",
+   "area": "오사카 난바",
+   "summary": "새로 생긴 대형 마트. 스시·사시미 라인업 좋고 가격 저렴, 현지 식료품·간식·소츄/사와/사케 기념품 추천.",
+   "address": "오사카시 나니와구 미나토마치 2-1-9 (JR난바역 근처)",
+   "lat": 34.6648,
+   "lng": 135.4958,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=Super+Maruhachi+Namba+2-1-9+Minatomachi+Osaka",
+   "source": "https://www.instagram.com/reel/DdgazGYJDEq/",
+   "note": "9:00~22:00",
+   "added_by": "0.0_eun_"
+  },
+  {
+   "name": "라이프 센트럴 스퀘어 난바점",
+   "category": "마트",
+   "area": "오사카 난바",
+   "summary": "먹거리 라인업 좋고, 세탁·욕실 용품과 입욕제 추천. 자정까지 영업.",
+   "address": "오사카시 나니와구 미나토마치 1-2-3 (JR난바역 바로)",
+   "lat": 34.666643,
+   "lng": 135.49626,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=Life+Central+Square+Namba+1-2-3+Minatomachi+Osaka",
+   "source": "https://www.instagram.com/reel/DdgazGYJDEq/",
+   "note": "9:00~24:00 (생활용품 22:00까지)",
+   "added_by": "0.0_eun_"
   }
  ],
  "title": "일본 여행 지도",
