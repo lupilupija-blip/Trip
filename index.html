@@ -13,7 +13,8 @@ button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:7px 14p
 button.active{background:#222;color:#fff}
 .legend{padding:0 20px 4px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%}
-#map{height:55vh;margin:8px 20px;border-radius:14px;overflow:hidden}
+#map{height:55vh;margin:8px 20px;border-radius:14px;overflow:hidden;background:#e8eef2;position:relative}
+#map .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;z-index:1}
 .pin{width:18px;height:18px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer;padding:0}
 .pin:hover,.pin:focus-visible{transform:scale(1.2);outline:2px solid #222}
 .maplibregl-popup-content{font-family:system-ui,-apple-system,sans-serif;line-height:1.45;max-width:260px}
@@ -35,7 +36,7 @@ a{color:#0b57d0;text-decoration:none;margin-right:12px}
 <span><i style="background:#1a73e8"></i> 쇼핑</span>
 <span><i style="background:#9334e6"></i> 구경거리</span>
 </div>
-<div id="map" aria-label="오사카 여행 가게 지도"></div>
+<div id="map" aria-label="오사카 여행 가게 지도"><div class="loading">지도 불러오는 중…</div></div>
 <main id="list"></main>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
@@ -50,6 +51,7 @@ try{
     zoom:11
   });
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+  map.once('load',()=>{const l=document.querySelector('#map .loading');if(l)l.remove();});
 }catch(e){
   document.getElementById('map').textContent='이 브라우저에서는 벡터 지도를 표시할 수 없어요. 아래 목록은 그대로 볼 수 있어요.';
 }
