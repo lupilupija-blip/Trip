@@ -105,6 +105,7 @@ function centroid(list){const n=list.length||1;return [list.reduce((s,p)=>s+p.ln
 try{
   map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[135.502,34.678],zoom:11});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+  map.addControl(new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true},trackUserLocation:true,showUserHeading:true}),'top-right');
   map.once('load',()=>{const l=document.querySelector('#map .loading');if(l)l.remove();loadCountries();});
 }catch(e){
   document.getElementById('map').textContent='이 브라우저에서는 벡터 지도를 표시할 수 없어요. 아래 목록은 그대로 볼 수 있어요.';
