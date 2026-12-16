@@ -124,12 +124,10 @@ function applyDim(){
   if(!map||!map.getLayer('country-dim'))return;
   if(view==='country'){
     const code=countryCodes[curCountry];
-    map.setPaintProperty('country-dim','fill-opacity',['case',['==',['get','id'],code],0,0.55]);
-    // topojson id는 feature.id로 오므로 id 속성으로도 비교
-    map.setPaintProperty('country-dim','fill-opacity',['case',['==',['id'],code],0,0.55]);
+    map.setPaintProperty('country-dim','fill-opacity',0);
     map.setPaintProperty('country-line','line-opacity',0.5);
   }else if(view==='world'){
-    map.setPaintProperty('country-dim','fill-opacity',0.08);
+    map.setPaintProperty('country-dim','fill-opacity',0);
     map.setPaintProperty('country-line','line-opacity',0.5);
   }else{
     map.setPaintProperty('country-dim','fill-opacity',0);
@@ -164,7 +162,7 @@ function renderPicker(){
   const isWorld=view==='world';
   document.getElementById('title').innerHTML=(isWorld?'어디로 갈까요?':esc(curCountry))+' <span class="previewBadge">미리보기</span>';
   document.getElementById('meta').textContent=isWorld?`여행 나라 ${countries().length}곳`:`${curCountry} · 지역 ${regionsOf(curCountry).length}곳`;
-  document.getElementById('pickerHint').textContent=isWorld?'지도에서 나라를 누르거나, 리스트보기로 골라보세요.':'놀러갈 지역을 고르세요. 다른 나라는 어둡게 표시돼요.';
+  document.getElementById('pickerHint').textContent=isWorld?'지도에서 나라를 누르거나, 리스트보기로 골라보세요.':'놀러갈 지역을 고르세요.';
   // 리스트
   const items=isWorld?countries().map(c=>({label:c,sub:`지역 ${regionsOf(c).length}곳 · 가게 ${countOf(c)}곳`,go:()=>selectCountry(c)}))
                      :regionsOf(curCountry).map(r=>({label:r,sub:`가게 ${countOf(curCountry,r)}곳`,go:()=>selectRegion(r)}));
