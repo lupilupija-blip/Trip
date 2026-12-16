@@ -15,8 +15,12 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
 body{font-family:system-ui,-apple-system,sans-serif;margin:0;color:#222;background:#fafafa}
-header{padding:16px 20px 8px}h1{margin:0;font-size:24px}.sub{color:#666;margin-top:4px}
-#filters{padding:8px 20px;display:flex;gap:8px;flex-wrap:wrap}
+header{padding:16px 20px 8px;display:flex;align-items:flex-start;gap:12px}
+header .grow{flex:1}
+h1{margin:0;font-size:24px}.sub{color:#666;margin-top:4px}
+#exitBtn{white-space:nowrap}
+#filters,#tabs{padding:8px 20px;display:flex;gap:8px;flex-wrap:wrap}
+#tabs{padding-top:12px}
 button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit}
 button.active{background:#222;color:#fff}
 .legend{padding:0 20px 4px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
@@ -26,56 +30,179 @@ button.active{background:#222;color:#fff}
 .pin{width:18px;height:18px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer;padding:0}
 .pin:hover,.pin:focus-visible{transform:scale(1.2);outline:2px solid #222}
 .pin.both{width:22px;height:22px;border:2.5px solid #f2b705;color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
-#tabs{padding:12px 20px 0;display:flex;gap:8px;flex-wrap:wrap}
 .pin.star{width:22px;height:22px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:20px;line-height:22px;text-align:center;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
+.pin.region{width:auto;height:auto;border-radius:999px;padding:6px 12px;background:#222;color:#fff;font-size:14px;font-weight:700;border:2px solid #fff}
 .maplibregl-popup-content{font-family:system-ui,-apple-system,sans-serif;line-height:1.45;max-width:260px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:12px 20px 28px}
+#list,#regionList{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:12px 20px 28px}
 .card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:14px;cursor:pointer}
 .card.on{outline:2px solid #222}
 .note{background:#fef7e0;border-radius:8px;padding:8px 10px;font-size:13px}
 .cat{font-size:12px;font-weight:700}.area{color:#777;font-size:13px}
 .card h2{font-size:17px;margin:6px 0}.card p{margin:6px 0;line-height:1.45}
 a{color:#0b57d0;text-decoration:none;margin-right:12px}
+.viewToggle{padding:8px 20px;display:flex;gap:8px}
+.hint{padding:4px 20px;color:#555}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-<header><h1>일본 여행 지도</h1><div class="sub" id="meta">불러오는 중…</div></header>
-<div id="filters"></div>
-<div class="legend">
-<span><i style="background:#d93025"></i> 음식점</span>
-<span><i style="background:#188038"></i> 카페·간식</span>
-<span><i style="background:#1a73e8"></i> 쇼핑</span>
-<span><i style="background:#9334e6"></i> 구경거리</span>
-<span><i style="background:#e8710a"></i> 마트</span>
-<span>★ 영은이 추가 · ● 내가 추가 · <span style="color:#f2b705">●</span> 둘 다 추가(금테)</span>
-</div>
-<div id="map" aria-label="오사카 여행 가게 지도"><div class="loading">지도 불러오는 중…</div></div>
-<div id="tabs"></div>
-<main id="list"></main>
+<header>
+  <div class="grow"><h1 id="title">여행 지도</h1><div class="sub" id="meta">불러오는 중…</div></div>
+  <button id="exitBtn" type="button">나가기</button>
+</header>
+
+<!-- 세계/나라 선택 화면 -->
+<section id="pickerView" class="hidden">
+  <div class="hint" id="pickerHint">나라를 선택하세요.</div>
+  <div class="viewToggle">
+    <button id="viewMapBtn" type="button">지도보기</button>
+    <button id="viewListBtn" type="button">리스트보기</button>
+  </div>
+  <div id="regionList" class="hidden"></div>
+</section>
+
+<!-- 지역(오사카) 화면 -->
+<section id="regionView">
+  <div id="filters"></div>
+  <div class="legend">
+    <span><i style="background:#d93025"></i> 음식점</span>
+    <span><i style="background:#188038"></i> 카페·간식</span>
+    <span><i style="background:#1a73e8"></i> 쇼핑</span>
+    <span><i style="background:#9334e6"></i> 구경거리</span>
+    <span><i style="background:#e8710a"></i> 마트</span>
+    <span>★ 영은이 추가 · ● 내가 추가 · <span style="color:#f2b705">●</span> 둘 다 추가(금테)</span>
+  </div>
+</section>
+
+<div id="map" aria-label="여행 지도"><div class="loading">지도 불러오는 중…</div></div>
+
+<section id="listSection">
+  <div id="tabs"></div>
+  <main id="list"></main>
+</section>
+
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <script>
 const colors={'음식점':'#d93025','카페·간식':'#188038','쇼핑':'#1a73e8','구경거리':'#9334e6','마트':'#e8710a'};
+// 나라 이름 -> world-atlas 숫자 코드
+const countryCodes={'일본':'392','한국':'410','대만':'158','태국':'764','베트남':'704','미국':'840','프랑스':'250','이탈리아':'380','스페인':'724','영국':'826','호주':'036'};
 const who=id=>id==='0.0_eun_'?'영은':id==='diodiode'?'diodiode':'인영';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let places=[],markers=[],filter='전체',listTab='전체',map=null,markerByPlace=new Map();
+let view='region';           // region | world | country
+let curCountry='일본',curRegion='오사카',pickerMode='map'; // map | list
+let countriesGeo=null,updatedAt='';
 const adders=p=>Array.isArray(p.added_by)?p.added_by:[p.added_by];
 const isBoth=p=>adders(p).includes('0.0_eun_')&&adders(p).some(a=>a!=='0.0_eun_');
 const whoLabel=p=>isBoth(p)?'둘 다 추가':(p.added_by==='0.0_eun_'?'★ 영은 추가':'● '+who(p.added_by)+' 추가');
+const regionPlaces=()=>places.filter(p=>(p.country||'일본')===curCountry&&(p.region||'오사카')===curRegion);
+const countries=()=>[...new Set(places.map(p=>p.country||'일본'))];
+const regionsOf=c=>[...new Set(places.filter(p=>(p.country||'일본')===c).map(p=>p.region||'오사카'))];
+const countOf=(c,r)=>places.filter(p=>(p.country||'일본')===c&&(!r||(p.region||'오사카')===r)).length;
+function centroid(list){const n=list.length||1;return [list.reduce((s,p)=>s+p.lng,0)/n,list.reduce((s,p)=>s+p.lat,0)/n];}
+
 try{
-  map=new maplibregl.Map({
-    container:'map',
-    style:'https://tiles.openfreemap.org/styles/liberty',
-    center:[135.502,34.678],
-    zoom:11
-  });
+  map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[135.502,34.678],zoom:11});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
-  map.once('load',()=>{const l=document.querySelector('#map .loading');if(l)l.remove();});
+  map.once('load',()=>{const l=document.querySelector('#map .loading');if(l)l.remove();loadCountries();});
 }catch(e){
   document.getElementById('map').textContent='이 브라우저에서는 벡터 지도를 표시할 수 없어요. 아래 목록은 그대로 볼 수 있어요.';
 }
+
+async function loadCountries(){
+  try{
+    const topo=await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')).json();
+    countriesGeo=topojson.feature(topo,topo.objects.countries);
+    if(!map.getSource('countries')){
+      map.addSource('countries',{type:'geojson',data:countriesGeo});
+      map.addLayer({id:'country-dim',type:'fill',source:'countries',paint:{'fill-color':'#111','fill-opacity':0}});
+      map.addLayer({id:'country-line',type:'line',source:'countries',paint:{'line-color':'#fff','line-width':0.6,'line-opacity':0}});
+      map.on('click','country-dim',e=>{
+        const id=String(e.features[0].id).padStart(3,'0');
+        const name=Object.keys(countryCodes).find(k=>countryCodes[k]===id);
+        if(view==='world'&&name&&countries().includes(name))selectCountry(name);
+      });
+    }
+    applyDim();
+  }catch(e){/* 나라 경계 로드 실패 시 핀/리스트로만 선택 */}
+}
+function applyDim(){
+  if(!map||!map.getLayer('country-dim'))return;
+  if(view==='country'){
+    const code=countryCodes[curCountry];
+    map.setPaintProperty('country-dim','fill-opacity',0);
+    map.setPaintProperty('country-line','line-opacity',0.5);
+  }else if(view==='world'){
+    map.setPaintProperty('country-dim','fill-opacity',0);
+    map.setPaintProperty('country-line','line-opacity',0.5);
+  }else{
+    map.setPaintProperty('country-dim','fill-opacity',0);
+    map.setPaintProperty('country-line','line-opacity',0);
+  }
+}
+
+function clearMarkers(){markers.forEach(m=>m.remove());markers=[];markerByPlace.clear();}
+function addMarker(el,lngLat,popupHtml){
+  const mk=new maplibregl.Marker({element:el}).setLngLat(lngLat);
+  if(popupHtml)mk.setPopup(new maplibregl.Popup({offset:14}).setHTML(popupHtml));
+  mk.addTo(map);markers.push(mk);return mk;
+}
+
 function render(){
-  markers.forEach(m=>m.remove());markers=[];markerByPlace.clear();
-  const shown=places.filter(p=>filter==='전체'||p.category===filter);
+  document.getElementById('pickerView').classList.toggle('hidden',view==='region');
+  document.getElementById('regionView').classList.toggle('hidden',view!=='region');
+  document.getElementById('listSection').classList.toggle('hidden',view!=='region');
+  document.getElementById('exitBtn').textContent=view==='region'?'나가기':(view==='country'?'← 세계지도':'← 돌아가기');
+  document.getElementById('viewMapBtn').classList.toggle('active',pickerMode==='map');
+  document.getElementById('viewListBtn').classList.toggle('active',pickerMode==='list');
+  document.getElementById('map').classList.toggle('hidden',view!=='region'&&pickerMode==='list');
+  document.getElementById('regionList').classList.toggle('hidden',!(view!=='region'&&pickerMode==='list'));
+  if(view==='region')renderRegion();
+  else renderPicker();
+  applyDim();
+  if(map)setTimeout(()=>map.resize(),50);
+}
+
+function renderPicker(){
+  clearMarkers();
+  const isWorld=view==='world';
+  document.getElementById('title').innerHTML=(isWorld?'어디로 갈까요?':esc(curCountry))+'';
+  document.getElementById('meta').textContent=isWorld?`여행 나라 ${countries().length}곳`:`${curCountry} · 지역 ${regionsOf(curCountry).length}곳`;
+  document.getElementById('pickerHint').textContent=isWorld?'지도에서 나라를 누르거나, 리스트보기로 골라보세요.':'놀러갈 지역을 고르세요.';
+  // 리스트
+  const items=isWorld?countries().map(c=>({label:c,sub:`지역 ${regionsOf(c).length}곳 · 가게 ${countOf(c)}곳`,go:()=>selectCountry(c)}))
+                     :regionsOf(curCountry).map(r=>({label:r,sub:`가게 ${countOf(curCountry,r)}곳`,go:()=>selectRegion(r)}));
+  const rl=document.getElementById('regionList');
+  rl.innerHTML=items.map((it,i)=>`<article class="card" data-i="${i}"><h2>${esc(it.label)}</h2><div class="area">${esc(it.sub)}</div></article>`).join('');
+  rl.querySelectorAll('.card').forEach(card=>card.onclick=()=>items[+card.dataset.i].go());
+  // 지도 핀
+  if(map&&pickerMode==='map'){
+    if(isWorld){
+      countries().forEach(c=>{
+        const el=document.createElement('button');el.type='button';el.className='pin region';el.textContent=`${c} ${countOf(c)}곳`;
+        el.onclick=()=>selectCountry(c);
+        addMarker(el,centroid(places.filter(p=>(p.country||'일본')===c)));
+      });
+      map.flyTo({center:[135,32],zoom:2.2,essential:true});
+    }else{
+      regionsOf(curCountry).forEach(r=>{
+        const el=document.createElement('button');el.type='button';el.className='pin region';el.textContent=`${r} ${countOf(curCountry,r)}곳`;
+        el.onclick=()=>selectRegion(r);
+        addMarker(el,centroid(places.filter(p=>(p.country||'일본')===curCountry&&(p.region||'오사카')===r)));
+      });
+      const pts=places.filter(p=>(p.country||'일본')===curCountry);
+      map.flyTo({center:centroid(pts),zoom:5.2,essential:true});
+    }
+  }
+}
+
+function renderRegion(){
+  clearMarkers();
+  const rp=regionPlaces();
+  document.getElementById('title').innerHTML=`${esc(curRegion)} 여행 지도`;
+  document.getElementById('meta').textContent=`${curCountry} · 총 ${rp.length}곳 · 업데이트 ${updatedAt}`;
+  const shown=rp.filter(p=>filter==='전체'||p.category===filter);
   shown.forEach(p=>{
     if(!map)return;
     const el=document.createElement('button');
@@ -85,18 +212,17 @@ function render(){
     el.type='button';
     if(star&&!both)el.style.color=colors[p.category]||'#666';else el.style.background=colors[p.category]||'#666';
     el.setAttribute('aria-label',p.name);
-    const popup=new maplibregl.Popup({offset:14}).setHTML(
+    const mk=addMarker(el,[p.lng,p.lat],
       `<b>${esc(p.name)}</b><br>${esc(p.category)} · ${esc(p.area)}<br>${esc(p.summary)}`+
-      `${p.note?`<br>⚠ ${esc(p.note)}`:''}<br>${whoLabel(p)}<br><a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>`
-    );
-    const mk=new maplibregl.Marker({element:el}).setLngLat([p.lng,p.lat]).setPopup(popup).addTo(map);markers.push(mk);markerByPlace.set(p,mk);
+      `${p.note?`<br>⚠ ${esc(p.note)}`:''}<br>${whoLabel(p)}<br><a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>`);
+    markerByPlace.set(p,mk);
   });
   if(map&&shown.length){
     const bounds=new maplibregl.LngLatBounds();
     shown.forEach(p=>bounds.extend([p.lng,p.lat]));
     map.fitBounds(bounds,{padding:42,maxZoom:14,duration:600});
   }
-  const listShown=places.filter(p=>listTab==='전체'||p.category===listTab);
+  const listShown=rp.filter(p=>listTab==='전체'||p.category===listTab);
   document.getElementById('list').innerHTML=listShown.length?listShown.map((p,i)=>`
     <article class="card" data-i="${i}">
       <div class="cat" style="color:${colors[p.category]||'#666'}">${esc(p.category)}</div>
@@ -106,36 +232,50 @@ function render(){
       <a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>
       ${p.source?`<a href="${esc(p.source)}" target="_blank" rel="noopener">원본 링크</a>`:''}
     </article>`).join(''):'<p style="color:#777">아직 없어요.</p>';
-  document.querySelectorAll('.card').forEach(card=>{
+  document.querySelectorAll('#list .card').forEach(card=>{
     card.onclick=e=>{
       if(e.target.tagName==='A')return;
       const p=listShown[+card.dataset.i];
-      document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c===card));
+      document.querySelectorAll('#list .card').forEach(c=>c.classList.toggle('on',c===card));
       const mk=markerByPlace.get(p);
-      if(map&&mk){
-        map.flyTo({center:[p.lng,p.lat],zoom:15,essential:true});
-        const popup=mk.getPopup();
-        if(popup&&!popup.isOpen())mk.togglePopup();
-      }
+      if(map&&mk){map.flyTo({center:[p.lng,p.lat],zoom:15,essential:true});const pop=mk.getPopup();if(pop&&!pop.isOpen())mk.togglePopup();}
       document.getElementById('map').scrollIntoView({behavior:'smooth'});
     };
   });
   document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b.textContent===filter));
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.cat===listTab));
 }
-fetch('https://api.github.com/repos/lupilupija-blip/Trip/contents/places.json?ref=main&t='+Date.now(),{headers:{'Accept':'application/vnd.github.raw+json'},cache:'no-store'})
-.then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
-.catch(()=>fetch('places.json?v='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})).then(data=>{
-  places=data.places;
-  document.getElementById('meta').textContent=`총 ${places.length}곳 · 업데이트 ${data.updated_at}`;
+
+function selectCountry(c){curCountry=c;view='country';render();}
+function selectRegion(r){curRegion=r;view='region';filter='전체';listTab='전체';buildButtons();render();}
+document.getElementById('exitBtn').onclick=()=>{
+  if(view==='region')view='world';
+  else if(view==='country')view='world';
+  else view='region';
+  render();
+};
+document.getElementById('viewMapBtn').onclick=()=>{pickerMode='map';render();};
+document.getElementById('viewListBtn').onclick=()=>{pickerMode='list';render();};
+
+function buildButtons(){
+  const rp=regionPlaces();
+  const f=document.getElementById('filters'),t=document.getElementById('tabs');
+  f.innerHTML='';t.innerHTML='';
   ['전체','음식점','카페·간식','쇼핑','구경거리','마트'].forEach(c=>{
     const b=document.createElement('button');b.type='button';b.textContent=c;
-    b.onclick=()=>{filter=c;render()};document.getElementById('filters').appendChild(b);
-    const t=document.createElement('button');t.type='button';t.dataset.cat=c;
-    const n=c==='전체'?places.length:places.filter(p=>p.category===c).length;
-    t.textContent=`${c} ${n}`;
-    t.onclick=()=>{listTab=c;render()};document.getElementById('tabs').appendChild(t);
+    b.onclick=()=>{filter=c;render()};f.appendChild(b);
+    const tb=document.createElement('button');tb.type='button';tb.dataset.cat=c;
+    tb.textContent=`${c} ${c==='전체'?rp.length:rp.filter(p=>p.category===c).length}`;
+    tb.onclick=()=>{listTab=c;render()};t.appendChild(tb);
   });
+}
+
+fetch('https://api.github.com/repos/lupilupija-blip/Trip/contents/places.json?ref=main&t='+Date.now(),{headers:{'Accept':'application/vnd.github.raw+json'},cache:'no-store'})
+.then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+.catch(()=>fetch('places.json?v='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}))
+.then(data=>{
+  places=data.places;updatedAt=data.updated_at||'';
+  buildButtons();
   if(map&&!map.loaded())map.once('load',render);else render();
 }).catch(()=>{document.getElementById('meta').textContent='places.json을 불러오지 못했어요.'});
 </script>
