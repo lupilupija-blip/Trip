@@ -106,7 +106,7 @@ const pid=p=>p.name+'|'+p.lat+','+p.lng;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let deleted=new Set(store.get('tripDeleted')),seenNew=new Set(store.get('tripSeenNew'));
 const isNew=p=>p.is_new&&!seenNew.has(pid(p));
-function markSeen(p){if(isNew(p)){seenNew.add(pid(p));store.set('tripSeenNew',[...seenNew]);render();}}
+function markSeen(p){if(isNew(p)){seenNew.add(pid(p));store.set('tripSeenNew',[...seenNew]);document.querySelectorAll('.newBadge').forEach(b=>{if(b.parentElement&&b.parentElement.getAttribute('aria-label')===p.name)b.remove();});}}
 function deletePlace(p){if(!confirm(p.name+' 삭제할까요? 이 기기에서만 숨겨져요.'))return;deleted.add(pid(p));store.set('tripDeleted',[...deleted]);render();}
 const regionPlaces=()=>places.filter(p=>!deleted.has(pid(p))&&(p.country||'일본')===curCountry&&(p.region||'오사카')===curRegion);
 const countries=()=>[...new Set(places.map(p=>p.country||'일본'))];
