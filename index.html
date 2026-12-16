@@ -25,6 +25,8 @@ button.active{background:#222;color:#fff}
 #map .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;z-index:1}
 .pin{width:18px;height:18px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer;padding:0}
 .pin:hover,.pin:focus-visible{transform:scale(1.2);outline:2px solid #222}
+.pin.both{width:22px;height:22px;border:2.5px solid #f2b705;color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
+#tabs{padding:12px 20px 0;display:flex;gap:8px;flex-wrap:wrap}
 .pin.star{width:22px;height:22px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:20px;line-height:22px;text-align:center;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
 .maplibregl-popup-content{font-family:system-ui,-apple-system,sans-serif;line-height:1.45;max-width:260px}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:12px 20px 28px}
@@ -45,16 +47,20 @@ a{color:#0b57d0;text-decoration:none;margin-right:12px}
 <span><i style="background:#1a73e8"></i> 쇼핑</span>
 <span><i style="background:#9334e6"></i> 구경거리</span>
 <span><i style="background:#e8710a"></i> 마트</span>
-<span>★ 영은이 추가 · ● 내가 추가</span>
+<span>★ 영은이 추가 · ● 내가 추가 · <span style="color:#f2b705">●</span> 둘 다 추가(금테)</span>
 </div>
 <div id="map" aria-label="오사카 여행 가게 지도"><div class="loading">지도 불러오는 중…</div></div>
+<div id="tabs"></div>
 <main id="list"></main>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const colors={'음식점':'#d93025','카페·간식':'#188038','쇼핑':'#1a73e8','구경거리':'#9334e6','마트':'#e8710a'};
 const who=id=>id==='0.0_eun_'?'영은':id==='diodiode'?'diodiode':'인영';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let places=[],markers=[],filter='전체',map=null;
+let places=[],markers=[],filter='전체',listTab='전체',map=null,markerByPlace=new Map();
+const adders=p=>Array.isArray(p.added_by)?p.added_by:[p.added_by];
+const isBoth=p=>adders(p).includes('0.0_eun_')&&adders(p).some(a=>a!=='0.0_eun_');
+const whoLabel=p=>isBoth(p)?'둘 다 추가':(p.added_by==='0.0_eun_'?'★ 영은 추가':'● '+who(p.added_by)+' 추가');
 try{
   map=new maplibregl.Map({
     container:'map',
@@ -68,51 +74,54 @@ try{
   document.getElementById('map').textContent='이 브라우저에서는 벡터 지도를 표시할 수 없어요. 아래 목록은 그대로 볼 수 있어요.';
 }
 function render(){
-  markers.forEach(m=>m.remove());markers=[];
+  markers.forEach(m=>m.remove());markers=[];markerByPlace.clear();
   const shown=places.filter(p=>filter==='전체'||p.category===filter);
   shown.forEach(p=>{
     if(!map)return;
     const el=document.createElement('button');
-    const star=p.added_by==='0.0_eun_';
-    el.className='pin'+(star?' star':'');
-    if(star)el.textContent='★';
+    const star=p.added_by==='0.0_eun_',both=isBoth(p);
+    el.className='pin'+(both?' both':star?' star':'');
+    if(star||both)el.textContent='★';
     el.type='button';
-    if(star)el.style.color=colors[p.category]||'#666';else el.style.background=colors[p.category]||'#666';
+    if(star&&!both)el.style.color=colors[p.category]||'#666';else el.style.background=colors[p.category]||'#666';
     el.setAttribute('aria-label',p.name);
     const popup=new maplibregl.Popup({offset:14}).setHTML(
       `<b>${esc(p.name)}</b><br>${esc(p.category)} · ${esc(p.area)}<br>${esc(p.summary)}`+
-      `${p.note?`<br>⚠ ${esc(p.note)}`:''}<br>${p.added_by==='0.0_eun_'?'★':'●'} ${who(p.added_by)} 추가<br><a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>`
+      `${p.note?`<br>⚠ ${esc(p.note)}`:''}<br>${whoLabel(p)}<br><a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>`
     );
-    markers.push(new maplibregl.Marker({element:el}).setLngLat([p.lng,p.lat]).setPopup(popup).addTo(map));
+    const mk=new maplibregl.Marker({element:el}).setLngLat([p.lng,p.lat]).setPopup(popup).addTo(map);markers.push(mk);markerByPlace.set(p,mk);
   });
   if(map&&shown.length){
     const bounds=new maplibregl.LngLatBounds();
     shown.forEach(p=>bounds.extend([p.lng,p.lat]));
     map.fitBounds(bounds,{padding:42,maxZoom:14,duration:600});
   }
-  document.getElementById('list').innerHTML=shown.map((p,i)=>`
+  const listShown=places.filter(p=>listTab==='전체'||p.category===listTab);
+  document.getElementById('list').innerHTML=listShown.length?listShown.map((p,i)=>`
     <article class="card" data-i="${i}">
       <div class="cat" style="color:${colors[p.category]||'#666'}">${esc(p.category)}</div>
-      <h2>${esc(p.name)}</h2><div class="area">${esc(p.area)} · ${esc(p.address)} · ${p.added_by==='0.0_eun_'?'★':'●'} ${who(p.added_by)} 추가</div>
+      <h2>${esc(p.name)}</h2><div class="area">${esc(p.area)} · ${esc(p.address)} · ${whoLabel(p)}</div>
       <p>${esc(p.summary)}</p>
       ${p.note?`<p class="note">⚠ ${esc(p.note)}</p>`:''}
       <a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>
       ${p.source?`<a href="${esc(p.source)}" target="_blank" rel="noopener">원본 링크</a>`:''}
-    </article>`).join('');
+    </article>`).join(''):'<p style="color:#777">아직 없어요.</p>';
   document.querySelectorAll('.card').forEach(card=>{
     card.onclick=e=>{
       if(e.target.tagName==='A')return;
-      const i=+card.dataset.i;
+      const p=listShown[+card.dataset.i];
       document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c===card));
-      if(map&&markers[i]){
-        map.flyTo({center:[shown[i].lng,shown[i].lat],zoom:15,essential:true});
-        const popup=markers[i].getPopup();
-        if(popup&&!popup.isOpen())markers[i].togglePopup();
+      const mk=markerByPlace.get(p);
+      if(map&&mk){
+        map.flyTo({center:[p.lng,p.lat],zoom:15,essential:true});
+        const popup=mk.getPopup();
+        if(popup&&!popup.isOpen())mk.togglePopup();
       }
       document.getElementById('map').scrollIntoView({behavior:'smooth'});
     };
   });
   document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b.textContent===filter));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.cat===listTab));
 }
 fetch('places.json?v='+Date.now()).then(r=>{
   if(!r.ok)throw new Error(r.status);
@@ -123,6 +132,10 @@ fetch('places.json?v='+Date.now()).then(r=>{
   ['전체','음식점','카페·간식','쇼핑','구경거리','마트'].forEach(c=>{
     const b=document.createElement('button');b.type='button';b.textContent=c;
     b.onclick=()=>{filter=c;render()};document.getElementById('filters').appendChild(b);
+    const t=document.createElement('button');t.type='button';t.dataset.cat=c;
+    const n=c==='전체'?places.length:places.filter(p=>p.category===c).length;
+    t.textContent=`${c} ${n}`;
+    t.onclick=()=>{listTab=c;render()};document.getElementById('tabs').appendChild(t);
   });
   if(map&&!map.loaded())map.once('load',render);else render();
 }).catch(()=>{document.getElementById('meta').textContent='places.json을 불러오지 못했어요.'});
