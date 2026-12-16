@@ -43,6 +43,7 @@ a{color:#0b57d0;text-decoration:none;margin-right:12px}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const colors={'음식점':'#d93025','카페·간식':'#188038','쇼핑':'#1a73e8','구경거리':'#9334e6'};
+const who=id=>id==='0.0_eun_'?'영은':id==='diodiode'?'diodiode':'인영';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let places=[],markers=[],filter='전체',map=null;
 try{
@@ -71,7 +72,7 @@ function render(){
     el.setAttribute('aria-label',p.name);
     const popup=new maplibregl.Popup({offset:14}).setHTML(
       `<b>${esc(p.name)}</b><br>${esc(p.category)} · ${esc(p.area)}<br>${esc(p.summary)}`+
-      `${p.note?`<br>⚠ ${esc(p.note)}`:''}<br><a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>`
+      `${p.note?`<br>⚠ ${esc(p.note)}`:''}<br>${p.added_by==='0.0_eun_'?'★':'●'} ${who(p.added_by)} 추가<br><a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>`
     );
     markers.push(new maplibregl.Marker({element:el}).setLngLat([p.lng,p.lat]).setPopup(popup).addTo(map));
   });
@@ -83,7 +84,7 @@ function render(){
   document.getElementById('list').innerHTML=shown.map((p,i)=>`
     <article class="card" data-i="${i}">
       <div class="cat" style="color:${colors[p.category]||'#666'}">${esc(p.category)}</div>
-      <h2>${esc(p.name)}</h2><div class="area">${esc(p.area)} · ${esc(p.address)}</div>
+      <h2>${esc(p.name)}</h2><div class="area">${esc(p.area)} · ${esc(p.address)} · ${p.added_by==='0.0_eun_'?'★':'●'} ${who(p.added_by)} 추가</div>
       <p>${esc(p.summary)}</p>
       ${p.note?`<p class="note">⚠ ${esc(p.note)}</p>`:''}
       <a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>
