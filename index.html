@@ -32,6 +32,10 @@ button.active{background:#222;color:#fff}
 .pin.both{width:22px;height:22px;border:2.5px solid #f2b705;color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
 .pin.star{width:22px;height:22px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:20px;line-height:22px;text-align:center;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
 .pin.home{width:24px;height:24px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:22px;line-height:24px;text-align:center;color:#5d4037;-webkit-text-stroke:1px #fff;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
+.newBadge{position:absolute;top:-10px;right:-14px;background:#d93025;color:#fff;font-size:9px;font-weight:800;border-radius:999px;padding:1px 5px;letter-spacing:.3px;pointer-events:none}
+.pinWrap{position:relative}
+.delBtn{color:#d93025!important;font-weight:700;float:right;margin:0}
+.card .delBtn{float:right;background:none;border:none;color:#d93025;font-weight:700;padding:2px 4px}
 .pin.region{width:auto;height:auto;border-radius:999px;padding:6px 12px;background:#222;color:#fff;font-size:14px;font-weight:700;border:2px solid #fff}
 .maplibregl-popup-content{font-family:system-ui,-apple-system,sans-serif;line-height:1.45;max-width:260px}
 #list,#regionList{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:12px 20px 28px}
@@ -98,10 +102,16 @@ let countriesGeo=null,updatedAt='';
 const adders=p=>Array.isArray(p.added_by)?p.added_by:[p.added_by];
 const isBoth=p=>adders(p).includes('0.0_eun_')&&adders(p).some(a=>a!=='0.0_eun_');
 const whoLabel=p=>isBoth(p)?'둘 다 추가':(p.added_by==='0.0_eun_'?'★ 영은 추가':'● '+who(p.added_by)+' 추가');
-const regionPlaces=()=>places.filter(p=>(p.country||'일본')===curCountry&&(p.region||'오사카')===curRegion);
+const pid=p=>p.name+'|'+p.lat+','+p.lng;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let deleted=new Set(store.get('tripDeleted')),seenNew=new Set(store.get('tripSeenNew'));
+const isNew=p=>p.is_new&&!seenNew.has(pid(p));
+function markSeen(p){if(isNew(p)){seenNew.add(pid(p));store.set('tripSeenNew',[...seenNew]);render();}}
+function deletePlace(p){if(!confirm(p.name+' 삭제할까요? 이 기기에서만 숨겨져요.'))return;deleted.add(pid(p));store.set('tripDeleted',[...deleted]);render();}
+const regionPlaces=()=>places.filter(p=>!deleted.has(pid(p))&&(p.country||'일본')===curCountry&&(p.region||'오사카')===curRegion);
 const countries=()=>[...new Set(places.map(p=>p.country||'일본'))];
 const regionsOf=c=>[...new Set(places.filter(p=>(p.country||'일본')===c).map(p=>p.region||'오사카'))];
-const countOf=(c,r)=>places.filter(p=>(p.country||'일본')===c&&(!r||(p.region||'오사카')===r)).length;
+const countOf=(c,r)=>places.filter(p=>!deleted.has(pid(p))&&(p.country||'일본')===c&&(!r||(p.region||'오사카')===r)).length;
 function centroid(list){const n=list.length||1;return [list.reduce((s,p)=>s+p.lng,0)/n,list.reduce((s,p)=>s+p.lat,0)/n];}
 
 try{
@@ -216,9 +226,13 @@ function renderRegion(){
     if(home){/* 집 모양 고정 */}
     else if(star&&!both)el.style.color=colors[p.category]||'#666';else el.style.background=colors[p.category]||'#666';
     el.setAttribute('aria-label',p.name);
+    if(isNew(p)){const bd=document.createElement('span');bd.className='newBadge';bd.textContent='NEW';el.classList.add('pinWrap');el.appendChild(bd);}
+    el.addEventListener('click',()=>markSeen(p));
     const mk=addMarker(el,[p.lng,p.lat],
       `<b>${esc(p.name)}</b><br>${esc(p.category)} · ${esc(p.area)}<br>${esc(p.summary)}`+
-      `${p.note?`<br>⚠ ${esc(p.note)}`:''}<br>${whoLabel(p)}<br><a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>`);
+      `${p.note?`<br>⚠ ${esc(p.note)}`:''}<br>${whoLabel(p)}<br><a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a><a href="#" class="delBtn" data-del="${esc(pid(p))}">삭제</a>`);
+    const pop=mk.getPopup();
+    if(pop)pop.on('open',()=>{const a=pop.getElement().querySelector('[data-del]');if(a)a.onclick=e=>{e.preventDefault();deletePlace(p);};});
     markerByPlace.set(p,mk);
   });
   if(map&&shown.length){
@@ -229,16 +243,18 @@ function renderRegion(){
   const listShown=rp.filter(p=>listTab==='전체'||p.category===listTab);
   document.getElementById('list').innerHTML=listShown.length?listShown.map((p,i)=>`
     <article class="card" data-i="${i}">
-      <div class="cat" style="color:${colors[p.category]||'#666'}">${esc(p.category)}</div>
+      <button type="button" class="delBtn" data-delcard="${i}">삭제</button><div class="cat" style="color:${colors[p.category]||'#666'}">${esc(p.category)}${isNew(p)?' <span style="background:#d93025;color:#fff;border-radius:999px;padding:1px 6px;font-size:10px">NEW</span>':''}</div>
       <h2>${esc(p.name)}</h2><div class="area">${esc(p.area)} · ${esc(p.address)} · ${whoLabel(p)}</div>
       <p>${esc(p.summary)}</p>
       ${p.note?`<p class="note">⚠ ${esc(p.note)}</p>`:''}
       <a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>
       ${p.source?`<a href="${esc(p.source)}" target="_blank" rel="noopener">원본 링크</a>`:''}
     </article>`).join(''):'<p style="color:#777">아직 없어요.</p>';
+  document.querySelectorAll('[data-delcard]').forEach(b=>b.onclick=e=>{e.stopPropagation();deletePlace(listShown[+b.dataset.delcard]);});
   document.querySelectorAll('#list .card').forEach(card=>{
     card.onclick=e=>{
-      if(e.target.tagName==='A')return;
+      if(e.target.tagName==='A'||e.target.tagName==='BUTTON')return;
+      markSeen(listShown[+card.dataset.i]);
       const p=listShown[+card.dataset.i];
       document.querySelectorAll('#list .card').forEach(c=>c.classList.toggle('on',c===card));
       const mk=markerByPlace.get(p);
