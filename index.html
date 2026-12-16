@@ -31,6 +31,7 @@ button.active{background:#222;color:#fff}
 .pin:hover,.pin:focus-visible{transform:scale(1.2);outline:2px solid #222}
 .pin.both{width:22px;height:22px;border:2.5px solid #f2b705;color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
 .pin.star{width:22px;height:22px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:20px;line-height:22px;text-align:center;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
+.pin.home{width:24px;height:24px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:22px;line-height:24px;text-align:center;color:#5d4037;-webkit-text-stroke:1px #fff;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
 .pin.region{width:auto;height:auto;border-radius:999px;padding:6px 12px;background:#222;color:#fff;font-size:14px;font-weight:700;border:2px solid #fff}
 .maplibregl-popup-content{font-family:system-ui,-apple-system,sans-serif;line-height:1.45;max-width:260px}
 #list,#regionList{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:12px 20px 28px}
@@ -70,6 +71,7 @@ a{color:#0b57d0;text-decoration:none;margin-right:12px}
     <span><i style="background:#1a73e8"></i> 쇼핑</span>
     <span><i style="background:#9334e6"></i> 구경거리</span>
     <span><i style="background:#e8710a"></i> 마트</span>
+    <span>⌂ 숙소</span>
     <span>★ 영은이 추가 · ● 내가 추가 · <span style="color:#f2b705">●</span> 둘 다 추가(금테)</span>
   </div>
 </section>
@@ -84,7 +86,7 @@ a{color:#0b57d0;text-decoration:none;margin-right:12px}
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <script>
-const colors={'음식점':'#d93025','카페·간식':'#188038','쇼핑':'#1a73e8','구경거리':'#9334e6','마트':'#e8710a'};
+const colors={'음식점':'#d93025','카페·간식':'#188038','쇼핑':'#1a73e8','구경거리':'#9334e6','마트':'#e8710a','숙소':'#795548'};
 // 나라 이름 -> world-atlas 숫자 코드
 const countryCodes={'일본':'392','한국':'410','대만':'158','태국':'764','베트남':'704','미국':'840','프랑스':'250','이탈리아':'380','스페인':'724','영국':'826','호주':'036'};
 const who=id=>id==='0.0_eun_'?'영은':id==='diodiode'?'diodiode':'인영';
@@ -207,11 +209,12 @@ function renderRegion(){
   shown.forEach(p=>{
     if(!map)return;
     const el=document.createElement('button');
-    const star=p.added_by==='0.0_eun_',both=isBoth(p);
-    el.className='pin'+(both?' both':star?' star':'');
-    if(star||both)el.textContent='★';
+    const star=p.added_by==='0.0_eun_',both=isBoth(p),home=p.category==='숙소';
+    el.className='pin'+(home?' home':both?' both':star?' star':'');
+    el.textContent=home?'⌂':(star||both?'★':'');
     el.type='button';
-    if(star&&!both)el.style.color=colors[p.category]||'#666';else el.style.background=colors[p.category]||'#666';
+    if(home){/* 집 모양 고정 */}
+    else if(star&&!both)el.style.color=colors[p.category]||'#666';else el.style.background=colors[p.category]||'#666';
     el.setAttribute('aria-label',p.name);
     const mk=addMarker(el,[p.lng,p.lat],
       `<b>${esc(p.name)}</b><br>${esc(p.category)} · ${esc(p.area)}<br>${esc(p.summary)}`+
@@ -262,7 +265,7 @@ function buildButtons(){
   const rp=regionPlaces();
   const f=document.getElementById('filters'),t=document.getElementById('tabs');
   f.innerHTML='';t.innerHTML='';
-  ['전체','음식점','카페·간식','쇼핑','구경거리','마트'].forEach(c=>{
+  ['전체','음식점','카페·간식','쇼핑','구경거리','마트','숙소'].forEach(c=>{
     const b=document.createElement('button');b.type='button';b.textContent=c;
     b.onclick=()=>{filter=c;render()};f.appendChild(b);
     const tb=document.createElement('button');tb.type='button';tb.dataset.cat=c;
