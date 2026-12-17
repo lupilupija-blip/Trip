@@ -244,7 +244,7 @@ function renderRegion(){
   const listShown=rp.filter(p=>listTab==='전체'||p.category===listTab);
   document.getElementById('list').innerHTML=listShown.length?listShown.map((p,i)=>`
     <article class="card" data-i="${i}">
-      <button type="button" class="delBtn" data-delcard="${i}">삭제</button><div class="cat" style="color:${colors[p.category]||'#666'}">${esc(p.category)}${isNew(p)?' <span style="background:#d93025;color:#fff;border-radius:999px;padding:1px 6px;font-size:10px">NEW</span>':''}</div>
+      <button type="button" class="delBtn" data-delcard="${i}">삭제</button><div class="cat" style="color:${colors[p.category]||'#666'}">${esc(p.category)}${isNew(p)?' <span data-newfor="'+esc(pid(p))+'" style="background:#d93025;color:#fff;border-radius:999px;padding:1px 6px;font-size:10px">NEW</span>':''}</div>
       <h2>${esc(p.name)}</h2><div class="area">${esc(p.area)} · ${esc(p.address)} · ${whoLabel(p)}</div>
       <p>${esc(p.summary)}</p>
       ${p.note?`<p class="note">⚠ ${esc(p.note)}</p>`:''}
