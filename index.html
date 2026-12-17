@@ -34,8 +34,12 @@ button.active{background:#222;color:#fff}
 .pin.home{width:24px;height:24px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:22px;line-height:24px;text-align:center;color:#5d4037;-webkit-text-stroke:1px #fff;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
 .newBadge{position:absolute;top:-10px;right:-14px;background:#d93025;color:#fff;font-size:9px;font-weight:800;border-radius:999px;padding:1px 5px;letter-spacing:.3px;pointer-events:none}
 .pinWrap{position:relative}
+.maplibregl-ctrl-attrib-inner{display:none!important}
+.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner{display:block!important}
 .delBtn{color:#d93025!important;font-weight:700;float:right;margin:0}
-.card .delBtn{float:right;background:none;border:none;color:#d93025;font-weight:700;padding:2px 4px}
+.card .maplibregl-ctrl-attrib-inner{display:none!important}
+.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner{display:block!important}
+.delBtn{float:right;background:none;border:none;color:#d93025;font-weight:700;padding:2px 4px}
 .pin.region{width:auto;height:auto;border-radius:999px;padding:6px 12px;background:#222;color:#fff;font-size:14px;font-weight:700;border:2px solid #fff}
 .maplibregl-popup-content{font-family:system-ui,-apple-system,sans-serif;line-height:1.45;max-width:260px}
 #list,#regionList{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:12px 20px 28px}
@@ -119,7 +123,9 @@ try{
   map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[135.502,34.678],zoom:11,attributionControl:{compact:true}});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
   map.addControl(new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true},trackUserLocation:true,showUserHeading:true}),'top-right');
-  map.once('load',()=>{const l=document.querySelector('#map .loading');if(l)l.remove();loadCountries();});
+  map.once('load',()=>{const l=document.querySelector('#map .loading');if(l)l.remove();loadCountries();
+    document.querySelectorAll('.maplibregl-ctrl-attrib').forEach(a=>a.classList.remove('maplibregl-compact-show'));
+    if(places.length)render();});
 }catch(e){
   document.getElementById('map').textContent='이 브라우저에서는 벡터 지도를 표시할 수 없어요. 아래 목록은 그대로 볼 수 있어요.';
 }
