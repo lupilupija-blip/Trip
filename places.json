@@ -280,7 +280,7 @@
    "lng": 135.49626,
    "google_maps": "https://www.google.com/maps/search/?api=1&query=Life+Central+Square+Namba+1-2-3+Minatomachi+Osaka",
    "source": "https://www.instagram.com/reel/DdgazGYJDEq/",
-   "note": "9:00~24:00 (생활용품 22:00까지)",
+   "note": "9:00~24:00 (생활용품 22:00까지) / 저녁 6시 이후 할인 스티커, 8~10시 20~50% 할인",
    "added_by": "0.0_eun_",
    "country": "일본",
    "region": "오사카"
@@ -373,8 +373,7 @@
    "lng": 135.4995,
    "google_maps": "https://www.google.com/maps/search/?api=1&query=Sushi+Sakaba+Maguro+Ittetsu+DD+House+Umeda+Osaka",
    "source": "https://www.instagram.com/reel/DfE9QE4zjP0/",
-   "note": "월~토 17:00~새벽 4:30, 일·공휴일 17:00~23:30 (저녁만)",
-   "is_new": true
+   "note": "월~토 17:00~새벽 4:30, 일·공휴일 17:00~23:30 (저녁만)"
   },
   {
    "country": "일본",
@@ -389,8 +388,7 @@
    "lng": 135.511358,
    "google_maps": "https://www.google.com/maps/search/?api=1&query=Uoi+Tengo+5-5-5+Tenjinbashi+Osaka",
    "source": "https://www.instagram.com/reel/Df8W3SGNR19/",
-   "note": "11:00~15:00, 17:00~21:00 / 포장 10:00~21:00",
-   "is_new": true
+   "note": "11:00~15:00, 17:00~21:00 / 포장 10:00~21:00"
   },
   {
    "country": "일본",
@@ -405,10 +403,57 @@
    "lng": 135.50108,
    "google_maps": "https://www.google.com/maps/search/?api=1&query=Osaka+Kaisendon+Murakami+3-7-23+Namba+Osaka",
    "source": "https://www.instagram.com/reel/DdlsX_zxNz1/",
-   "note": "10:00~20:00, 수요일 휴무 정보 있음 (일부 출처는 무휴)",
-   "is_new": true
+   "note": "10:00~20:00, 수요일 휴무 정보 있음 (일부 출처는 무휴)"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "is_new": true,
+   "name": "기즈시장",
+   "category": "구경거리",
+   "area": "오사카 다이코쿠초",
+   "summary": "쿠로몬보다 현지인 위주인 도매시장. 신선한 해산물·스시, 아침 일찍 방문 추천.",
+   "address": "오사카시 나니와구 시키츠히가시 2-2-8",
+   "lat": 34.653,
+   "lng": 135.499,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=Kizu+Wholesale+Market+Osaka",
+   "source": "https://www.instagram.com/reel/Dgeq3ZSze1i/",
+   "added_by": "in_0zz",
+   "note": "다이코쿠초역 도보권, 아침 방문이 좋음"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "is_new": true,
+   "name": "미나미나미 (스시 이자카야)",
+   "category": "음식점",
+   "area": "오사카 난바",
+   "summary": "스시·덴푸라 100엔대~, 술 180엔. 참치뱃살·연어연어알 마키 추천, 1인 2,000~3,000엔.",
+   "address": "오사카시 주오구 난바센니치마에 14-22 1F",
+   "lat": 34.6645,
+   "lng": 135.5035,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=Minaminami+Nanbasennichimae+14-22+Osaka",
+   "source": "https://www.instagram.com/reel/DeT1TqnTK6i/",
+   "added_by": "in_0zz",
+   "note": "15:00~23:00"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "is_new": true,
+   "name": "우동보우",
+   "category": "음식점",
+   "area": "오사카 우메다",
+   "summary": "오사카역 제3빌딩 지하2층 우동집.",
+   "address": "오사카시 기타구 우메다 1-1-3 오사카역전 제3빌딩 B2F",
+   "lat": 34.6995,
+   "lng": 135.497,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=Udonbo+Osaka+Station+3+Building+Umeda",
+   "source": "https://www.instagram.com/reel/Dfi-Co-uIwL/",
+   "added_by": "0.0_eun_",
+   "note": "현금만 가능"
   }
  ],
  "title": "일본 여행 지도",
- "updated_at": "2026-12-17 08:54"
+ "updated_at": "2026-12-17 21:56"
 }
