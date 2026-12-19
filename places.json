@@ -452,8 +452,40 @@
    "source": "https://www.instagram.com/reel/Dfi-Co-uIwL/",
    "added_by": "0.0_eun_",
    "note": "현금만 가능"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "is_new": true,
+   "name": "2nd STREET 신사이바시 중앙점",
+   "category": "쇼핑",
+   "area": "오사카 신사이바시",
+   "summary": "명품·브랜드 중고 대형 매장. 릴스 기준 프라다·셀린느 30만원대, 구찌 35만원대, 샤넬·에르메스 70~80만원대 매물 소개(상태·재고 따라 다름). 가방·잡화·신발까지 취급, 택스리펀 가능해 여권 필요.",
+   "address": "오사카시 주오구 신사이바시스지 2-8-7 2F",
+   "lat": 34.671323,
+   "lng": 135.501071,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=2nd+Street+Shinsaibashi+Chuo+2-8-7+Osaka",
+   "source": "https://www.instagram.com/reel/DhHK_KRIUQi/",
+   "added_by": "in_0zz",
+   "note": "11:00~21:00 · 신사이바시 남점과 도보권"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "is_new": true,
+   "name": "2nd STREET 신사이바시 남점",
+   "category": "쇼핑",
+   "area": "오사카 신사이바시·도톤보리",
+   "summary": "명품·브랜드 중고 대형 매장. 릴스에서 중앙점과 함께 소개된 곳으로 가방·잡화·신발까지 취급, 택스리펀 가능해 여권 필요. 재고는 매장마다 다름.",
+   "address": "오사카시 주오구 신사이바시스지 2-5-3 2F",
+   "lat": 34.669732,
+   "lng": 135.501108,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=2nd+Street+Shinsaibashi+Minami+2-5-3+Osaka",
+   "source": "https://www.instagram.com/reel/DhHK_KRIUQi/",
+   "added_by": "in_0zz",
+   "note": "11:00~21:00 · 중앙점과 도보권"
   }
  ],
  "title": "일본 여행 지도",
- "updated_at": "2026-12-17 21:56"
+ "updated_at": "2026-12-19 04:23"
 }
