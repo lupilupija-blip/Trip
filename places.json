@@ -483,7 +483,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
    "name": "다이소 난바파크스점",
    "category": "쇼핑",
    "area": "오사카 난바",
@@ -499,7 +498,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
    "name": "우나기노 에이트 도톤보리점",
    "category": "음식점",
    "area": "오사카 도톤보리",
@@ -515,7 +513,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
    "name": "프로마트 텐마",
    "category": "마트",
    "area": "오사카 텐마",
@@ -531,7 +528,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
    "name": "하나다코",
    "category": "카페·간식",
    "area": "오사카 우메다",
@@ -547,7 +543,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
    "name": "린쿠 프리미엄 아울렛",
    "category": "쇼핑",
    "area": "오사카 린쿠 (간사이공항 근처)",
@@ -566,7 +561,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
    "name": "규카츠 교토카츠규 난바역앞점",
    "category": "음식점",
    "area": "오사카 난바",
@@ -582,7 +576,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
    "name": "야키니쿠 리키마루 우메다 오하츠텐진점",
    "category": "음식점",
    "area": "오사카 우메다",
@@ -598,7 +591,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
    "name": "고마가와 상점가",
    "category": "구경거리",
    "area": "오사카 히가시스미요시",
@@ -610,10 +602,42 @@
    "source": "https://www.instagram.com/reel/De6U82mzOW9/",
    "added_by": "in_0zz",
    "note": "덴노지에서 전철 약 7분"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "is_new": true,
+   "name": "오코노미야키 Fuku",
+   "category": "음식점",
+   "area": "오사카 우메다",
+   "summary": "미슐랭 수련 사장님 오코노미야키, 웨이팅 적음. 쿠로게와규 스지 오코노미야키, 1인 2,000~3,000엔.",
+   "address": "오사카시 기타구 소네자키 1-3-15 1F",
+   "lat": 34.698,
+   "lng": 135.501,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=Fuku+Okonomiyaki+Sonezaki+1-3-15+Osaka",
+   "source": "https://www.instagram.com/reel/DfJybbnT_B-/",
+   "added_by": "in_0zz",
+   "note": "17:00~22:00, 일요일·공휴일 휴무"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "is_new": true,
+   "name": "요도가와 미나모 주소 야타이무라",
+   "category": "구경거리",
+   "area": "오사카 주소 (요도가와)",
+   "summary": "강변 포장마차 거리, 가게 20곳+. 야키토리·스시·야키니쿠, 축제 분위기.",
+   "address": "오사카시 요도가와구 주소히가시 1초메 지사키 미나모주소",
+   "lat": 34.721,
+   "lng": 135.482,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=Minamo+Juso+Yatai+Village+Osaka",
+   "source": "https://www.instagram.com/reel/DcTEZvxzGca/",
+   "added_by": "in_0zz",
+   "note": "9:00~23:00, 대부분 17:00부터 영업"
   }
  ],
  "title": "일본 여행 지도",
- "updated_at": "2026-12-21 15:49",
+ "updated_at": "2026-12-21 22:08",
  "shopping_list": [
   {
    "item": "On 러닝화",
@@ -666,6 +690,13 @@
    "price": "",
    "feature": "면세는 2026-11부터 출국 때 공항 환급 방식",
    "added_by": "in_0zz"
+  },
+  {
+   "item": "몽벨 가벼운 목도리 (62g)",
+   "shop": "몽벨 난바CITY점",
+   "price": "",
+   "feature": "보들보들, 62g으로 가벼움. 컬러 다양",
+   "added_by": "0.0_eun_"
   }
  ]
 }
