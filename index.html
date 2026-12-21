@@ -30,9 +30,11 @@ button.active{background:#222;color:#fff}
 .pin{width:18px;height:18px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer;padding:0}
 .pin:hover,.pin:focus-visible{transform:scale(1.2);outline:2px solid #222}
 .pin.both{width:22px;height:22px;border:2.5px solid #f2b705;color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
-.pin.star{width:22px;height:22px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:20px;line-height:22px;text-align:center;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
-.pin.home{width:24px;height:24px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:22px;line-height:24px;text-align:center;color:#5d4037;-webkit-text-stroke:1px #fff;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
-.newBadge{position:absolute;top:-9px;right:-16px;background:#d93025!important;color:#fff!important;-webkit-text-fill-color:#fff;-webkit-text-stroke:0!important;font:800 9px/1.4 -apple-system,sans-serif;text-shadow:none!important;border-radius:999px;padding:1px 5px;letter-spacing:.3px;pointer-events:none;white-space:nowrap;z-index:2}
+.pin.star{width:22px;height:22px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:20px;line-height:22px;text-align:center}
+.pin.home{width:24px;height:24px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:22px;line-height:24px;text-align:center;color:#5d4037}
+.pinGlyph{display:block;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
+.pin.home .pinGlyph{-webkit-text-stroke-width:1px}
+.newBadge{position:absolute;top:-9px;right:-16px;background:#d93025!important;color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke-width:0!important;-webkit-text-stroke-color:transparent!important;font-size:9px;font-weight:800;line-height:1.4;font-family:system-ui,sans-serif;text-shadow:none!important;border-radius:999px;padding:1px 5px;letter-spacing:.3px;pointer-events:none;white-space:nowrap;z-index:2}
 .pinWrap{position:relative}
 .maplibregl-ctrl-attrib-inner{display:none!important}
 .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner{display:block!important}
@@ -228,7 +230,8 @@ function renderRegion(){
     const el=document.createElement('button');
     const star=p.added_by==='0.0_eun_',both=isBoth(p),home=p.category==='숙소';
     el.className='pin'+(home?' home':both?' both':star?' star':'');
-    el.textContent=home?'⌂':(star||both?'★':'');
+    const glyph=home?'⌂':(star||both?'★':'');
+    if(glyph){const g=document.createElement('span');g.className='pinGlyph';g.textContent=glyph;el.appendChild(g);}
     el.type='button';
     if(home){/* 집 모양 고정 */}
     else if(star&&!both)el.style.color=colors[p.category]||'#666';else el.style.background=colors[p.category]||'#666';
