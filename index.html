@@ -99,7 +99,7 @@ const colors={'음식점':'#d93025','카페·간식':'#188038','쇼핑':'#1a73e8
 const countryCodes={'일본':'392','한국':'410','대만':'158','태국':'764','베트남':'704','미국':'840','프랑스':'250','이탈리아':'380','스페인':'724','영국':'826','호주':'036'};
 const who=id=>id==='0.0_eun_'?'영은':id==='diodiode'?'diodiode':'인영';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let places=[],markers=[],filter='전체',listTab='전체',map=null,markerByPlace=new Map();
+let places=[],shoppingList=[],showShopping=false,markers=[],filter='전체',listTab='전체',map=null,markerByPlace=new Map();
 let view='region';           // region | world | country
 let curCountry='일본',curRegion='오사카',pickerMode='map'; // map | list
 let countriesGeo=null,updatedAt='';
@@ -248,7 +248,21 @@ function renderRegion(){
     map.fitBounds(bounds,{padding:42,maxZoom:14,duration:600});
   }
   const listShown=rp.filter(p=>listTab==='전체'||p.category===listTab);
-  document.getElementById('list').innerHTML=listShown.length?listShown.map((p,i)=>`
+  const shopBtn=listTab==='쇼핑'?`<button type="button" id="shopListBtn" style="margin:4px 0 12px;padding:10px 18px;border-radius:999px;border:1px solid #1a73e8;background:${showShopping?'#1a73e8':'#fff'};color:${showShopping?'#fff':'#1a73e8'};font-weight:700">🛍 쇼핑 list ${shoppingList.length}개</button>`:'';
+  if(listTab==='쇼핑'&&showShopping){
+    const checked=new Set(store.get('tripShopChecked'));
+    document.getElementById('list').innerHTML=shopBtn+shoppingList.map((it,i)=>`
+    <article class="card"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+      <input type="checkbox" data-shop="${i}" ${checked.has(it.item)?'checked':''} style="width:20px;height:20px;margin-top:2px">
+      <span><b style="${checked.has(it.item)?'text-decoration:line-through;color:#999':''}">${esc(it.item)}</b>
+      <div class="area">${esc(it.shop)} · ${whoLabel(it)}</div>
+      ${it.price?`<p>💰 ${esc(it.price)}</p>`:''}${it.feature?`<p>${esc(it.feature)}</p>`:''}</span></label></article>`).join('');
+    document.getElementById('shopListBtn').onclick=()=>{showShopping=false;render();};
+    document.querySelectorAll('[data-shop]').forEach(cb=>cb.onchange=()=>{
+      const c=new Set(store.get('tripShopChecked'));const name=shoppingList[+cb.dataset.shop].item;
+      cb.checked?c.add(name):c.delete(name);store.set('tripShopChecked',[...c]);render();});
+  }else{
+  document.getElementById('list').innerHTML=shopBtn+(listShown.length?listShown.map((p,i)=>`
     <article class="card" data-i="${i}">
       <button type="button" class="delBtn" data-delcard="${i}">삭제</button><div class="cat" style="color:${colors[p.category]||'#666'}">${esc(p.category)}${isNew(p)?' <span data-newfor="'+esc(pid(p))+'" style="background:#d93025;color:#fff;border-radius:999px;padding:1px 6px;font-size:10px">NEW</span>':''}</div>
       <h2>${esc(p.name)}</h2><div class="area">${esc(p.area)} · ${esc(p.address)} · ${whoLabel(p)}</div>
@@ -256,7 +270,8 @@ function renderRegion(){
       ${p.note?`<p class="note">⚠ ${esc(p.note)}</p>`:''}
       <a href="${esc(p.google_maps)}" target="_blank" rel="noopener">구글지도</a>
       ${p.source?`<a href="${esc(p.source)}" target="_blank" rel="noopener">원본 링크</a>`:''}
-    </article>`).join(''):'<p style="color:#777">아직 없어요.</p>';
+    </article>`).join(''):'<p style="color:#777">아직 없어요.</p>');
+  const sb=document.getElementById('shopListBtn');if(sb)sb.onclick=()=>{showShopping=true;render();};}
   document.querySelectorAll('[data-delcard]').forEach(b=>b.onclick=e=>{e.stopPropagation();deletePlace(listShown[+b.dataset.delcard]);});
   document.querySelectorAll('#list .card').forEach(card=>{
     card.onclick=e=>{
@@ -293,7 +308,7 @@ function buildButtons(){
     b.onclick=()=>{filter=c;render()};f.appendChild(b);
     const tb=document.createElement('button');tb.type='button';tb.dataset.cat=c;
     tb.textContent=`${c} ${c==='전체'?rp.length:rp.filter(p=>p.category===c).length}`;
-    tb.onclick=()=>{listTab=c;render()};t.appendChild(tb);
+    tb.onclick=()=>{listTab=c;showShopping=false;render()};t.appendChild(tb);
   });
 }
 
@@ -301,7 +316,7 @@ fetch('https://api.github.com/repos/lupilupija-blip/Trip/contents/places.json?re
 .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
 .catch(()=>fetch('places.json?v='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}))
 .then(data=>{
-  places=data.places;updatedAt=data.updated_at||'';
+  places=data.places;shoppingList=data.shopping_list||[];updatedAt=data.updated_at||'';
   buildButtons();
   if(map&&!map.loaded())map.once('load',render);else render();
 }).catch(()=>{document.getElementById('meta').textContent='places.json을 불러오지 못했어요.'});
