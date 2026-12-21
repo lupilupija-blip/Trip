@@ -18,7 +18,7 @@ body{font-family:system-ui,-apple-system,sans-serif;margin:0;color:#222;backgrou
 header{padding:16px 20px 8px;display:flex;align-items:flex-start;gap:12px}
 header .grow{flex:1}
 h1{margin:0;font-size:24px}.sub{color:#666;margin-top:4px}
-#exitBtn{white-space:nowrap}
+#exitBtn,#refreshBtn{white-space:nowrap}
 #filters,#tabs{padding:8px 20px;display:flex;gap:8px;flex-wrap:wrap}
 #tabs{padding-top:12px}
 button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit}
@@ -32,7 +32,7 @@ button.active{background:#222;color:#fff}
 .pin.both{width:22px;height:22px;border:2.5px solid #f2b705;color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
 .pin.star{width:22px;height:22px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:20px;line-height:22px;text-align:center;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
 .pin.home{width:24px;height:24px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:22px;line-height:24px;text-align:center;color:#5d4037;-webkit-text-stroke:1px #fff;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
-.newBadge{position:absolute;top:-9px;right:-16px;background:#d93025;color:#fff;font:800 9px/1.4 -apple-system,sans-serif;-webkit-text-stroke:0;text-shadow:none;border-radius:999px;padding:1px 5px;letter-spacing:.3px;pointer-events:none;white-space:nowrap;z-index:2}
+.newBadge{position:absolute;top:-9px;right:-16px;background:#d93025!important;color:#fff!important;-webkit-text-fill-color:#fff;-webkit-text-stroke:0!important;font:800 9px/1.4 -apple-system,sans-serif;text-shadow:none!important;border-radius:999px;padding:1px 5px;letter-spacing:.3px;pointer-events:none;white-space:nowrap;z-index:2}
 .pinWrap{position:relative}
 .maplibregl-ctrl-attrib-inner{display:none!important}
 .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner{display:block!important}
@@ -57,7 +57,7 @@ a{color:#0b57d0;text-decoration:none;margin-right:12px}
 <body>
 <header>
   <div class="grow"><h1 id="title">여행 지도</h1><div class="sub" id="meta">불러오는 중…</div></div>
-  <button id="exitBtn" type="button">나가기</button>
+  <button id="refreshBtn" type="button" style="margin-right:6px">↻ 새로고침</button><button id="exitBtn" type="button">나가기</button>
 </header>
 
 <!-- 세계/나라 선택 화면 -->
@@ -290,6 +290,7 @@ function renderRegion(){
 
 function selectCountry(c){curCountry=c;view='country';render();}
 function selectRegion(r){curRegion=r;view='region';filter='전체';listTab='전체';buildButtons();render();}
+document.getElementById('refreshBtn').onclick=()=>{location.href=location.pathname+'?v='+Date.now();};
 document.getElementById('exitBtn').onclick=()=>{
   if(view==='region')view='world';
   else if(view==='country')view='world';
