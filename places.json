@@ -40,7 +40,7 @@
    "name": "오코노미야끼 사카바 O 난바점",
    "source": "https://www.instagram.com/reel/Dg4JUXIutQ_/",
    "summary": "철판 오코노미야끼와 해물 야끼소바 추천. 작은 매장이라 웨이팅 가능.",
-   "note": "평일 점심 영업 정보가 출처마다 엇갈려 저녁으로 잡는 게 안전",
+   "note": "전일 11:30~15:00, 17:00~23:00, 부정기휴무",
    "added_by": "in_0zz",
    "country": "일본",
    "region": "오사카"
@@ -87,7 +87,7 @@
    "lng": 135.503992,
    "name": "긴오무스비 시오야",
    "source": "https://www.instagram.com/reel/Df9YigDzDIL/",
-   "summary": "아침 한정 오니기리 정식. 아침 6:00~10:00, 화요일 휴무, 현금 결제.",
+   "summary": "아침 한정 오니기리 정식. 아침 6:00~10:00, 점심 11:00~14:30, 화요일 휴무, 카드·전자머니·QR결제 가능.",
    "added_by": "in_0zz",
    "country": "일본",
    "region": "오사카"
@@ -185,7 +185,7 @@
    "category": "음식점",
    "area": "오사카 도톤보리",
    "summary": "규슈 돈코츠 라멘, 토마토라멘으로 유명. 릴스에서 소개됨.",
-   "address": "오사카시 주오구 도톤보리 2-2-17 충병위빌딩 1F",
+   "address": "오사카시 주오구 도톤보리 2-2-17 주베에빌딩 1F",
    "lat": 34.6685952,
    "lng": 135.4994359,
    "google_maps": "https://www.google.com/maps/search/?api=1&query=Kyushu+Ramen+Kio+Dotonbori+2-2-17+Osaka",
@@ -310,7 +310,7 @@
    "lng": 135.499485,
    "google_maps": "https://www.google.com/maps/search/?api=1&query=Gyukatsu+Mako+2-1-18+Nishishinsaibashi+Osaka",
    "source": "https://www.instagram.com/reel/DguXW5tTjrh/",
-   "note": "평일 11:00~15:30, 17:30~22:00 / 주말 11:00~22:00",
+   "note": "평일 11:00~15:30, 17:30~22:00 / 주말 11:00~22:00 / 1인 1드링크 필수",
    "added_by": "0.0_eun_",
    "country": "일본",
    "region": "오사카"
@@ -367,7 +367,7 @@
    "added_by": "in_0zz",
    "name": "스시사카바 마구로 잇테츠 우메다DD하우스점",
    "area": "오사카 우메다",
-   "summary": "스시 110엔~, 쿠시카츠 96엔~. 카운터 한정 거대 참치덮밥+네기토로 무료 1,848엔.",
+   "summary": "스시 110엔~, 쿠시카츠 96엔~. 카운터 한정 본마구로 모둠 사시미+네기토로 1,848엔.",
    "address": "오사카시 기타구 시바타 1-8-1 DD하우스 2F",
    "lat": 34.706948,
    "lng": 135.497159,
@@ -426,7 +426,7 @@
    "name": "미나미나미 (스시 이자카야)",
    "category": "음식점",
    "area": "오사카 난바",
-   "summary": "스시·덴푸라 100엔대~, 술 180엔. 참치뱃살·연어연어알 마키 추천, 1인 2,000~3,000엔.",
+   "summary": "스시·덴푸라 100엔대~, 술 180엔은 18:00까지 해피아워(평소 373엔~). 참치뱃살·연어연어알 마키 추천, 1인 2,000~3,000엔.",
    "address": "오사카시 주오구 난바센니치마에 14-22 1F",
    "lat": 34.663892,
    "lng": 135.503243,
@@ -564,7 +564,7 @@
    "name": "규카츠 교토카츠규 난바역앞점",
    "category": "음식점",
    "area": "오사카 난바",
-   "summary": "쿠로게와규 규카츠, 밥 무제한(LINE 친구추가). 1인 2,500~5,000엔.",
+   "summary": "쿠로게와규 규카츠, 밥 무제한(LINE 친구추가). 1인 약 2,400~5,500엔.",
    "address": "오사카시 주오구 난바 1-4-6 1F",
    "lat": 34.667,
    "lng": 135.5005,
@@ -631,7 +631,7 @@
    "google_maps": "https://www.google.com/maps/search/?api=1&query=Minamo+Juso+Yatai+Village+Osaka",
    "source": "https://www.instagram.com/reel/DcTEZvxzGca/",
    "added_by": "in_0zz",
-   "note": "9:00~23:00, 대부분 17:00부터 영업"
+   "note": "수요일 16:00~23:00, 그 외 가게별 시간 다름. 대부분 17:00부터 영업"
   },
   {
    "country": "일본",
@@ -679,7 +679,7 @@
    "google_maps": "https://www.google.com/maps/search/?api=1&query=Nonkiya+Ebisuhigashi+Osaka",
    "source": "https://www.instagram.com/reel/DgmlQsizsrF/",
    "added_by": "in_0zz",
-   "note": "8:00~14:30, 16:30~20:00, 화·수 휴무"
+   "note": "8:00~14:30, 16:30~20:00 (토·일 저녁 16:00 시작), 화·수 휴무"
   },
   {
    "country": "일본",
@@ -688,7 +688,7 @@
    "name": "오니기리 고리짱 신세카이점",
    "category": "음식점",
    "area": "오사카 신세카이",
-   "summary": "재료 가득 오니기리 400~700엔, 쿠시카츠 오코노미야키 오니기리.",
+   "summary": "재료 가득 오니기리 400~790엔+, 쿠시카츠 오코노미야키 오니기리.",
    "address": "오사카시 나니와구 에비스히가시 3-4-16",
    "lat": 34.6503,
    "lng": 135.5058,
@@ -731,7 +731,7 @@
   }
  ],
  "title": "일본 여행 지도",
- "updated_at": "2026-12-24 09:40",
+ "updated_at": "2026-12-24 03:14",
  "shopping_list": [
   {
    "item": "On 러닝화",
