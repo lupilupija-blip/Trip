@@ -728,10 +728,42 @@
    "source": "https://www.instagram.com/reel/DgMeHT2TOi2/",
    "added_by": "0.0_eun_",
    "note": "16:00~24:00 (금·토 ~01:00, 주말 14:00부터). 체인점, 오사카 난바점 기준 핀"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "is_new": true,
+   "name": "Bshop 그랜드프론트 오사카점 (단톤)",
+   "category": "쇼핑",
+   "area": "오사카 우메다",
+   "summary": "오사카엔 단톤 단독 매장이 없어 편집샵 Bshop에서 취급. 릴스의 단톤 지퍼 후리스(블랙·아이보리, 가볍고 어깨 눌림 없음) 보려면 여기. 우메다 쇼핑 동선에 넣기 좋음.",
+   "address": "오사카시 기타구 오후카초 4-20 그랜드프론트 오사카 남관 3F",
+   "lat": 34.703887,
+   "lng": 135.494936,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=Bshop+Grand+Front+Osaka+South+3F",
+   "source": "https://www.instagram.com/reel/DhUvQG-PwVK/",
+   "added_by": "in_0zz",
+   "note": "11:00~21:00 · 단톤 취급 편집샵"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "is_new": true,
+   "name": "Bshop 난바파크스점 (단톤)",
+   "category": "쇼핑",
+   "area": "오사카 난바",
+   "summary": "단톤 취급 편집샵 Bshop 난바 지점. 릴스의 단톤 지퍼 후리스 보려면 난바 동선에서는 여기. 재고는 매장마다 다름.",
+   "address": "오사카시 나니와구 난바나카 2-10-70 난바파크스 3F",
+   "lat": 34.6617,
+   "lng": 135.502,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=Bshop+Namba+Parks+3F+Osaka",
+   "source": "https://www.instagram.com/reel/DhUvQG-PwVK/",
+   "added_by": "in_0zz",
+   "note": "11:00~21:00 · 단톤 취급 편집샵"
   }
  ],
  "title": "일본 여행 지도",
- "updated_at": "2026-12-24 03:14",
+ "updated_at": "2026-12-25 07:50",
  "shopping_list": [
   {
    "item": "On 러닝화",
@@ -798,6 +830,13 @@
    "price": "",
    "feature": "오이 썰어 봉지에 시즈닝 넣고 흔들면 이자카야 안주 완성",
    "added_by": "0.0_eun_"
+  },
+  {
+   "item": "단톤 지퍼 후리스",
+   "shop": "Bshop 그랜드프론트 오사카점 / 난바파크스점",
+   "price": "",
+   "feature": "블랙·아이보리 등 컬러 다양, 가볍고 어깨 눌림 없음, 지퍼라 입고 벗기 편함 (릴스 추천)",
+   "added_by": "in_0zz"
   }
  ]
 }
