@@ -636,7 +636,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": false,
    "name": "하드오프 오사카 다이쇼점 (오프하우스 계열)",
    "category": "쇼핑",
    "area": "오사카 다이쇼",
@@ -652,7 +651,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": false,
    "name": "오코노미야키 치구사",
    "category": "음식점",
    "area": "오사카 텐마",
@@ -668,7 +666,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": false,
    "name": "논키야",
    "category": "음식점",
    "area": "오사카 신세카이",
@@ -684,7 +681,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": false,
    "name": "오니기리 고리짱 신세카이점",
    "category": "음식점",
    "area": "오사카 신세카이",
@@ -700,7 +696,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": false,
    "name": "미요시 우동",
    "category": "음식점",
    "area": "오사카 신세카이",
@@ -716,7 +711,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": false,
    "name": "로바타토 오뎅 코로나기라이",
    "category": "음식점",
    "area": "오사카 난바",
@@ -732,7 +726,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": false,
    "name": "Bshop 그랜드프론트 오사카점 (단톤)",
    "category": "쇼핑",
    "area": "오사카 우메다",
@@ -748,7 +741,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": false,
    "name": "Bshop 난바파크스점 (단톤)",
    "category": "쇼핑",
    "area": "오사카 난바",
@@ -764,7 +756,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
    "name": "아파 호텔&리조트 오사카 난바 에키마에 타워",
    "category": "숙소",
    "area": "오사카 난바",
@@ -776,10 +767,26 @@
    "source": "",
    "added_by": "in_0zz",
    "note": "2027-02-19 15:00 체크인 ~ 2027-02-23 10:00 체크아웃 · 4박 · 금연 스탠다드 더블룸 · 아고다 예약 확정 · 총 336,337원 · 2027-02-17 결제 예정 · 2027-02-19 자정 전 무료취소"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "is_new": true,
+   "name": "야키니쿠 리키마루 난바 미나토마치점",
+   "category": "음식점",
+   "area": "오사카 난바",
+   "summary": "야키니쿠 무제한. 스탠다드 120분 4,158엔, 프리미엄(우설 포함) 4,818엔, 와규 코스 6,248엔.",
+   "address": "오사카시 나니와구 모토마치 1-2-2 이노우에 난바빌딩 2F (大阪市浪速区元町1-2-2 井上難波ビル 2F)",
+   "lat": 34.6669547,
+   "lng": 135.4970286,
+   "google_maps": "https://maps.app.goo.gl/nkKLsaqAvC7MXoNz8?g_st=ic",
+   "source": "https://maps.app.goo.gl/nkKLsaqAvC7MXoNz8?g_st=ic",
+   "added_by": "in_0zz",
+   "note": "평일 16:00~25:00(L.O.24:30), 토·일·공휴일 11:30~25:00 · 부정기 휴무(12/31~1/2 휴무) · JR 난바역 도보 1분 · 숙소(아파 난바 에키마에 타워)에서 약 150m, 도보 2~3분 · 기존 우메다 오하츠텐진점과 다른 지점"
   }
  ],
  "title": "일본 여행 지도",
- "updated_at": "2027-01-01 14:47",
+ "updated_at": "2027-01-01 15:08",
  "shopping_list": [
   {
    "item": "On 러닝화",
