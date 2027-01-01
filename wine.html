@@ -92,14 +92,18 @@ function moveStat(key,dir){
  render();
 }
 function sortKey(){try{return localStorage.getItem('wineSort')||'date'}catch(e){return 'date'}}
-function setSort(k){try{localStorage.setItem('wineSort',k)}catch(e){}render()}
+function sortDir(){try{return localStorage.getItem('wineSortDir')==='asc'?'asc':'desc'}catch(e){return 'desc'}}
+function setSort(k){try{
+ if(sortKey()===k){localStorage.setItem('wineSortDir',sortDir()==='desc'?'asc':'desc');}
+ else{localStorage.setItem('wineSort',k);localStorage.setItem('wineSortDir','desc');}
+}catch(e){}render()}
 function list(status){
- const sk=sortKey();
+ const sk=sortKey();const dir=sortDir()==='asc'?1:-1;
  let items=DATA.bottles.filter(b=>status==='done'?b.status==='done':b.status!=='done');
  items=[...items].sort((a,b)=>{const ka=sk==='score'?a.score:sk==='price'?a.priceKrw:(a.drankDate?Date.parse(a.drankDate):null);
   const kb=sk==='score'?b.score:sk==='price'?b.priceKrw:(b.drankDate?Date.parse(b.drankDate):null);
-  if(ka==null&&kb==null)return 0;if(ka==null)return 1;if(kb==null)return -1;return kb-ka;});
- return `<button class="back" onclick="go('stats')">← 통계</button><h1>${status==='done'?'마신 와인':'마실 와인'}</h1><div class="sub">${items.length}병</div><div class="sortRow">${[['date','마신날짜'],['score','평점'],['price','가격']].map(([k,l])=>`<button class="sortBtn ${sk===k?'on':''}" onclick="setSort('${k}')">${l}</button>`).join('')}</div>
+  if(ka==null&&kb==null)return 0;if(ka==null)return 1;if(kb==null)return -1;return (ka-kb)*dir;});
+ return `<button class="back" onclick="go('stats')">← 통계</button><h1>${status==='done'?'마신 와인':'마실 와인'}</h1><div class="sub">${items.length}병 · 선택된 정렬을 다시 누르면 순서가 뒤집혀요</div><div class="sortRow">${[['date','마신날짜'],['score','평점'],['price','가격']].map(([k,l])=>`<button class="sortBtn ${sk===k?'on':''}" onclick="setSort('${k}')">${l}${sk===k?(dir===1?' ↑':' ↓'):''}</button>`).join('')}</div>
  <div class="list">${items.map(b=>{const i=DATA.bottles.indexOf(b);return `<div class="card bottle" onclick="openDetail(${i})">${b.photo?`<img class="thumb" src="${esc(b.photo)}" alt="">`:''}<div class="name">${esc(b.name)}${b.vintage?' '+b.vintage:''}</div>
  <div class="meta">${CAT[b.category]||b.category} · ${esc(b.region||'')} · ${esc(b.grape||'')}<br>${b.score!=null?`<span class="score">★ ${b.score}</span> `:''}${won(b.priceKrw)} ${b.drankDate?'· '+b.drankDate:''}</div></div>`}).join('')||'<div class="card">아직 없어요.</div>'}</div>`;
 }
