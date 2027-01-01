@@ -636,7 +636,7 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
+   "is_new": false,
    "name": "하드오프 오사카 다이쇼점 (오프하우스 계열)",
    "category": "쇼핑",
    "area": "오사카 다이쇼",
@@ -652,7 +652,7 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
+   "is_new": false,
    "name": "오코노미야키 치구사",
    "category": "음식점",
    "area": "오사카 텐마",
@@ -668,7 +668,7 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
+   "is_new": false,
    "name": "논키야",
    "category": "음식점",
    "area": "오사카 신세카이",
@@ -684,7 +684,7 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
+   "is_new": false,
    "name": "오니기리 고리짱 신세카이점",
    "category": "음식점",
    "area": "오사카 신세카이",
@@ -700,7 +700,7 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
+   "is_new": false,
    "name": "미요시 우동",
    "category": "음식점",
    "area": "오사카 신세카이",
@@ -716,7 +716,7 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
+   "is_new": false,
    "name": "로바타토 오뎅 코로나기라이",
    "category": "음식점",
    "area": "오사카 난바",
@@ -732,7 +732,7 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
+   "is_new": false,
    "name": "Bshop 그랜드프론트 오사카점 (단톤)",
    "category": "쇼핑",
    "area": "오사카 우메다",
@@ -748,7 +748,7 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
+   "is_new": false,
    "name": "Bshop 난바파크스점 (단톤)",
    "category": "쇼핑",
    "area": "오사카 난바",
@@ -760,10 +760,26 @@
    "source": "https://www.instagram.com/reel/DhUvQG-PwVK/",
    "added_by": "in_0zz",
    "note": "11:00~21:00 · 단톤 취급 편집샵"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "is_new": true,
+   "name": "아파 호텔&리조트 오사카 난바 에키마에 타워",
+   "category": "숙소",
+   "area": "오사카 난바",
+   "summary": "난바역 앞 숙소. 4층 대욕장(노천탕·사우나, 15:00~26:00 / 6:00~10:00).",
+   "address": "오사카시 나니와구 미나토마치 1-2-13 (大阪府大阪市浪速区湊町1-2-13)",
+   "lat": 34.6660964,
+   "lng": 135.4958592,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=APA+Hotel+%26+Resort+Osaka+Namba+Ekimae+Tower",
+   "source": "",
+   "added_by": "in_0zz",
+   "note": "2027-02-19 15:00 체크인 ~ 2027-02-23 10:00 체크아웃 · 4박 · 금연 스탠다드 더블룸 · 아고다 예약 확정 · 총 336,337원 · 2027-02-17 결제 예정 · 2027-02-19 자정 전 무료취소"
   }
  ],
  "title": "일본 여행 지도",
- "updated_at": "2026-12-25 07:50",
+ "updated_at": "2027-01-01 14:47",
  "shopping_list": [
   {
    "item": "On 러닝화",
