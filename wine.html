@@ -9,38 +9,39 @@
 <link rel="icon" type="image/png" sizes="192x192" href="wine-icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="와인 기록">
-<meta name="theme-color" content="#5b1220">
+<meta name="theme-color" content="#4A0E18">
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0;overflow-x:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;background:#faf6f0;color:#2b2118;padding:16px 16px calc(40px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
-h1{font-size:28px;margin:8px 0 4px}.sub{color:#7a6a5c;font-size:14px;margin-bottom:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;background:#E8E0D0;color:#2b2118;padding:16px 16px calc(40px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+h1{font-family:"Nanum Myeongjo","Apple SD Gothic Neo",serif;font-size:30px;margin:8px 0 4px}.sub{color:#7a6a5c;font-size:14px;margin-bottom:16px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.btn{border:2px solid #b98a2f;background:#fff8ec;border-radius:18px;padding:18px;text-align:left;font-size:20px;font-weight:700;cursor:pointer;color:#2b2118}
+.btn{border:2px solid #b98a2f;background:#EFE6D2;border-radius:18px;padding:18px;text-align:left;font-size:20px;font-weight:700;cursor:pointer;color:#2b2118}
 .btn small{display:block;font-size:13px;font-weight:400;color:#7a6a5c;margin-top:6px}
-.btn.primary{background:#5b1220;color:#fff;border-color:#5b1220}.btn.primary small{color:#e8cfc9}
-.card{background:#fff;border:1px solid #eadfce;border-radius:18px;padding:16px;margin-bottom:12px}
-.card h2{font-size:17px;margin:0}
+.btn.primary{background:#4A0E18;color:#fff;border-color:#4A0E18}.btn.primary small{color:#e8cfc9}
+.card{background:#F3EDE0;border:1px solid #eadfce;border-radius:18px;padding:16px;margin-bottom:12px}
+.card h2{font-family:"Nanum Myeongjo",serif;font-size:18px;margin:0}
 .cardHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .moveBtns{display:flex;gap:8px}
-.moveBtn{width:44px;height:44px;border-radius:12px;border:1px solid #eadfce;background:#fff8ec;font-size:20px;cursor:pointer;color:#7a1f2e;line-height:1}
+.moveBtn{width:44px;height:44px;border-radius:12px;border:1px solid #eadfce;background:#fff8ec;font-size:20px;cursor:pointer;color:#4A0E18;line-height:1}
 .moveBtn:disabled{opacity:.3}
 .barRow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
 .barRow .lab{width:110px;flex:none}.bar{flex:1;height:14px;background:#f0e4d3;border-radius:7px;overflow:hidden}
-.bar i{display:block;height:100%;background:#7a1f2e;border-radius:7px}
+.bar i{display:block;height:100%;background:#4A0E18;border-radius:7px}
 .priceChart{display:flex;align-items:flex-end;gap:10px;height:140px;padding-top:18px}
 .pcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.pbar{width:34px;background:#7a1f2e;border-radius:6px 6px 0 0;min-height:3px}
+.pbar{width:34px;background:#4A0E18;border-radius:6px 6px 0 0;min-height:3px}
 .pcnt{font-size:13px;font-weight:700;margin-bottom:4px}.plab{font-size:11px;color:#7a6a5c;margin-top:6px;text-align:center}
 .bottle{cursor:pointer}.bottle .name{font-size:17px;font-weight:700}
 .meta{color:#7a6a5c;font-size:13px;margin-top:4px;line-height:1.5}
 .score{color:#b98a2f;font-weight:800}
 .hidden{display:none}
-.back{border:none;background:none;font-size:16px;color:#7a1f2e;font-weight:700;padding:8px 0;cursor:pointer}
+.back{border:none;background:none;font-size:16px;color:#4A0E18;font-weight:700;padding:8px 0;cursor:pointer}
 .sliderRow{margin:10px 0}.sliderRow .ends{display:flex;justify-content:space-between;font-size:12px;color:#7a6a5c}
 .track{height:10px;background:#f0e4d3;border-radius:5px;position:relative;margin:6px 0}
 .track i{position:absolute;left:0;top:0;height:100%;background:#b98a2f;border-radius:5px}
-.track b{position:absolute;top:50%;width:20px;height:20px;background:#fff;border:3px solid #7a1f2e;border-radius:50%;transform:translate(-50%,-50%)}
-a{color:#7a1f2e}
+.track b{position:absolute;top:50%;width:20px;height:20px;background:#F3EDE0;border:3px solid #4A0E18;border-radius:50%;transform:translate(-50%,-50%)}
+a{color:#4A0E18}
+.thumb{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px}.detailPhoto{width:100%;max-height:420px;object-fit:cover;border-radius:16px;margin-bottom:12px}.sortRow{display:flex;gap:8px;margin-bottom:12px}.sortBtn{flex:1;padding:12px;border-radius:12px;border:2px solid #b98a2f;background:#EFE6D2;font-weight:700;cursor:pointer}.sortBtn.on{background:#4A0E18;color:#fff;border-color:#4A0E18}
 @media(min-width:700px){.list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.list .card{margin:0}}
 </style>
 </head>
@@ -90,16 +91,22 @@ function moveStat(key,dir){
  try{localStorage.setItem('wineStatOrder',JSON.stringify(order));}catch(e){}
  render();
 }
+function sortKey(){try{return localStorage.getItem('wineSort')||'date'}catch(e){return 'date'}}
+function setSort(k){try{localStorage.setItem('wineSort',k)}catch(e){}render()}
 function list(status){
- const items=DATA.bottles.filter(b=>status==='done'?b.status==='done':b.status!=='done');
- return `<button class="back" onclick="go('stats')">← 통계</button><h1>${status==='done'?'마신 와인':'마실 와인'}</h1><div class="sub">${items.length}병</div>
- <div class="list">${items.map(b=>{const i=DATA.bottles.indexOf(b);return `<div class="card bottle" onclick="openDetail(${i})"><div class="name">${esc(b.name)}${b.vintage?' '+b.vintage:''}</div>
+ const sk=sortKey();
+ let items=DATA.bottles.filter(b=>status==='done'?b.status==='done':b.status!=='done');
+ items=[...items].sort((a,b)=>{const ka=sk==='score'?a.score:sk==='price'?a.priceKrw:(a.drankDate?Date.parse(a.drankDate):null);
+  const kb=sk==='score'?b.score:sk==='price'?b.priceKrw:(b.drankDate?Date.parse(b.drankDate):null);
+  if(ka==null&&kb==null)return 0;if(ka==null)return 1;if(kb==null)return -1;return kb-ka;});
+ return `<button class="back" onclick="go('stats')">← 통계</button><h1>${status==='done'?'마신 와인':'마실 와인'}</h1><div class="sub">${items.length}병</div><div class="sortRow">${[['date','마신날짜'],['score','평점'],['price','가격']].map(([k,l])=>`<button class="sortBtn ${sk===k?'on':''}" onclick="setSort('${k}')">${l}</button>`).join('')}</div>
+ <div class="list">${items.map(b=>{const i=DATA.bottles.indexOf(b);return `<div class="card bottle" onclick="openDetail(${i})">${b.photo?`<img class="thumb" src="${esc(b.photo)}" alt="">`:''}<div class="name">${esc(b.name)}${b.vintage?' '+b.vintage:''}</div>
  <div class="meta">${CAT[b.category]||b.category} · ${esc(b.region||'')} · ${esc(b.grape||'')}<br>${b.score!=null?`<span class="score">★ ${b.score}</span> `:''}${won(b.priceKrw)} ${b.drankDate?'· '+b.drankDate:''}</div></div>`}).join('')||'<div class="card">아직 없어요.</div>'}</div>`;
 }
 function detailView(){
  const b=DATA.bottles[detail];
  return `<button class="back" onclick="go('${b.status==='done'?'done':'pending'}')">← 목록</button>
- <h1>${esc(b.name)}</h1><div class="sub">${b.vintage||''} · ${CAT[b.category]||b.category}</div>
+ <h1>${esc(b.name)}</h1><div class="sub">${b.vintage||''} · ${CAT[b.category]||b.category}</div>${b.photo?`<img class="detailPhoto" src="${esc(b.photo)}" alt="">`:''}
  <div class="card"><div class="meta">지역 ${esc(b.region||'-')}<br>품종 ${esc(b.grape||'-')}<br>
  내 점수 ${b.score??'-'}${b.vivino!=null?' · Vivino '+b.vivino:''}<br>가격 ${won(b.priceKrw)||'-'}<br>마신 날 ${b.drankDate||'-'}</div>
  <p><a href="https://www.vivino.com/search/wines?q=${encodeURIComponent(b.name)}" target="_blank" rel="noopener">Vivino에서 검색</a></p></div>
