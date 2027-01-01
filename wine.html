@@ -19,7 +19,11 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#7a6a5c;font-size:14px;margin-bott
 .btn small{display:block;font-size:13px;font-weight:400;color:#7a6a5c;margin-top:6px}
 .btn.primary{background:#5b1220;color:#fff;border-color:#5b1220}.btn.primary small{color:#e8cfc9}
 .card{background:#fff;border:1px solid #eadfce;border-radius:18px;padding:16px;margin-bottom:12px}
-.card h2{font-size:17px;margin:0 0 10px}
+.card h2{font-size:17px;margin:0}
+.cardHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.moveBtns{display:flex;gap:8px}
+.moveBtn{width:44px;height:44px;border-radius:12px;border:1px solid #eadfce;background:#fff8ec;font-size:20px;cursor:pointer;color:#7a1f2e;line-height:1}
+.moveBtn:disabled{opacity:.3}
 .barRow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
 .barRow .lab{width:110px;flex:none}.bar{flex:1;height:14px;background:#f0e4d3;border-radius:7px;overflow:hidden}
 .bar i{display:block;height:100%;background:#7a1f2e;border-radius:7px}
@@ -59,14 +63,32 @@ function stats(){
  const maxBand=Math.max(1,...bandCnt.map(x=>x[1]));
  const taste=[['Light','Bold','tasteBold'],['Smooth','Tannic','tasteTannic'],['Dry','Sweet','tasteSweet'],['Soft','Acidic','tasteAcidic']]
    .map(([l,r,k])=>[l,r,avg(done.map(b=>b[k]).filter(v=>v!=null))]);
+ const cards={
+  category:`<h2>종류 비중</h2>${Object.entries(cats).map(([k,v])=>`<div class="barRow"><span class="lab">${CAT[k]||k}</span><div class="bar"><i style="width:${v/done.length*100}%"></i></div><b>${v}병</b></div>`).join('')}`,
+  grape:`<h2>품종</h2>${Object.entries(grapes).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="barRow"><span class="lab">${esc(k)}</span><div class="bar"><i style="width:${v/done.length*100}%"></i></div><b>${v}</b></div>`).join('')}`,
+  price:`<h2>가격</h2><div class="meta">총 ${won(prices.reduce((a,b)=>a+b,0))} · 평균 ${prices.length?won(Math.round(avg(prices))):'-'}</div>
+ <div class="priceChart">${bandCnt.map(([l,v])=>`<div class="pcol"><div class="pcnt">${v||''}</div><div class="pbar" style="height:${v/maxBand*90}px"></div><div class="plab">${l}</div></div>`).join('')}</div>`,
+  taste:`<h2>맛 프로필 평균</h2>${taste.map(([l,r,v])=>v==null?'':tasteBar(l,r,Math.round(v*10)/10)).join('')}`
+ };
+ const order=statOrder();
  return `<h1>내 와인 통계</h1><div class="sub">마신 와인 ${done.length}병 · 마실 와인 ${pend.length}병 · 평균 ${scores.length?avg(scores).toFixed(1):'-'}점 · 업데이트 ${esc(DATA.updated_at||'')}</div>
  <div class="btns"><button class="btn primary" onclick="go('done')">마신 와인<small>${done.length}병 기록됨 →</small></button>
  <button class="btn" onclick="go('pending')">마실 와인<small>구매 후 아직 안 마신 ${pend.length}병 →</small></button></div>
- <div class="card"><h2>종류 비중</h2>${Object.entries(cats).map(([k,v])=>`<div class="barRow"><span class="lab">${CAT[k]||k}</span><div class="bar"><i style="width:${v/done.length*100}%"></i></div><b>${v}병</b></div>`).join('')}</div>
- <div class="card"><h2>품종</h2>${Object.entries(grapes).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="barRow"><span class="lab">${esc(k)}</span><div class="bar"><i style="width:${v/done.length*100}%"></i></div><b>${v}</b></div>`).join('')}</div>
- <div class="card"><h2>가격</h2><div class="meta">총 ${won(prices.reduce((a,b)=>a+b,0))} · 평균 ${prices.length?won(Math.round(avg(prices))):'-'}</div>
- <div class="priceChart">${bandCnt.map(([l,v])=>`<div class="pcol"><div class="pcnt">${v||''}</div><div class="pbar" style="height:${v/maxBand*90}px"></div><div class="plab">${l}</div></div>`).join('')}</div></div>
- <div class="card"><h2>맛 프로필 평균</h2>${taste.map(([l,r,v])=>v==null?'':tasteBar(l,r,Math.round(v*10)/10)).join('')}</div>`;
+ ${order.map((key,i)=>`<div class="card" data-stat="${key}">${cards[key].replace(/<h2>(.*?)<\/h2>/,(m,t)=>`<div class="cardHead"><h2>${t}</h2><div class="moveBtns"><button class="moveBtn" aria-label="위로 이동" ${i===0?'disabled':''} onclick="moveStat('${key}',-1)">↑</button><button class="moveBtn" aria-label="아래로 이동" ${i===order.length-1?'disabled':''} onclick="moveStat('${key}',1)">↓</button></div></div>`)}</div>`).join('')}`;
+}
+const STAT_KEYS=['category','grape','price','taste'];
+function statOrder(){
+ try{const saved=JSON.parse(localStorage.getItem('wineStatOrder')||'[]');
+  const valid=saved.filter(k=>STAT_KEYS.includes(k));
+  return [...valid,...STAT_KEYS.filter(k=>!valid.includes(k))];}
+ catch(e){return [...STAT_KEYS];}
+}
+function moveStat(key,dir){
+ const order=statOrder(),i=order.indexOf(key),j=i+dir;
+ if(i<0||j<0||j>=order.length)return;
+ [order[i],order[j]]=[order[j],order[i]];
+ try{localStorage.setItem('wineStatOrder',JSON.stringify(order));}catch(e){}
+ render();
 }
 function list(status){
  const items=DATA.bottles.filter(b=>status==='done'?b.status==='done':b.status!=='done');
