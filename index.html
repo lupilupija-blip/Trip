@@ -31,9 +31,10 @@ button.active{background:#222;color:#fff}
 .pin:hover,.pin:focus-visible{transform:scale(1.2);outline:2px solid #222}
 .pin.both{width:22px;height:22px;border:2.5px solid #f2b705;color:#fff;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
 .pin.star{width:22px;height:22px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:20px;line-height:22px;text-align:center}
-.pin.home{width:24px;height:24px;border:none;border-radius:0;background:transparent;box-shadow:none;font-size:22px;line-height:24px;text-align:center;color:#5d4037}
+.pin.home{width:26px;height:26px;border:2.5px solid #fff;border-radius:50%;background:#795548;box-shadow:0 1px 5px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:0}
+.pin.home.both{border-color:#f2b705}
+.pin.home svg{width:15px;height:15px;display:block;fill:#fff;pointer-events:none}
 .pinGlyph{display:block;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
-.pin.home .pinGlyph{-webkit-text-stroke-width:1px}
 .newBadge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#d93025!important;color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke-width:0!important;-webkit-text-stroke-color:transparent!important;font-size:9px;font-weight:800;line-height:1.4;font-family:system-ui,sans-serif;text-shadow:none!important;border-radius:999px;padding:1px 5px;letter-spacing:.3px;pointer-events:none;white-space:nowrap;z-index:2}
 .pinWrap{position:absolute;overflow:visible}
 .maplibregl-ctrl-attrib-inner{display:none!important}
@@ -81,7 +82,7 @@ a{color:#0b57d0;text-decoration:none;margin-right:12px}
     <span><i style="background:#1a73e8"></i> 쇼핑</span>
     <span><i style="background:#9334e6"></i> 구경거리</span>
     <span><i style="background:#e8710a"></i> 마트</span>
-    <span>⌂ 숙소</span>
+    <span><i style="background:#795548;border:1.5px solid #fff;box-shadow:0 0 0 1px #ccc;width:12px;height:12px;vertical-align:-2px"></i> 숙소</span>
     <span>★ 영은이 추가 · ● 내가 추가 · <span style="color:#f2b705">●</span> 둘 다 추가(금테)</span>
   </div>
 </section>
@@ -229,11 +230,12 @@ function renderRegion(){
     if(!map)return;
     const el=document.createElement('button');
     const star=p.added_by==='0.0_eun_',both=isBoth(p),home=p.category==='숙소';
-    el.className='pin'+(home?' home':both?' both':star?' star':'');
-    const glyph=home?'⌂':(star||both?'★':'');
-    if(glyph){const g=document.createElement('span');g.className='pinGlyph';g.textContent=glyph;el.appendChild(g);}
+    el.className='pin'+(home?' home'+(both?' both':''):both?' both':star?' star':'');
+    if(home){el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.4 11h2.3v9.2h4.9v-5.6h2.8v5.6h4.9V11h2.3L12 3.2z"/></svg>';}
+    else{const glyph=(star||both?'★':'');
+    if(glyph){const g=document.createElement('span');g.className='pinGlyph';g.textContent=glyph;el.appendChild(g);}}
     el.type='button';
-    if(home){/* 집 모양 고정 */}
+    if(home){/* 갈색 둥근 핀 + 흰 집 아이콘 */}
     else if(star&&!both)el.style.color=colors[p.category]||'#666';else el.style.background=colors[p.category]||'#666';
     el.setAttribute('aria-label',p.name);
     if(isNew(p)){const bd=document.createElement('span');bd.className='newBadge';bd.textContent='NEW';el.classList.add('pinWrap');el.appendChild(bd);}
