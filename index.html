@@ -37,6 +37,9 @@ button.active{background:#222;color:#fff}
 .pin.syringe{width:28px;height:28px;border:2.5px solid #fff;border-radius:50%;background:#9334e6;box-shadow:0 1px 5px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:0}
 .pin.syringe.both{border-color:#f2b705}
 .pin.syringe svg{width:18px;height:18px;display:block;pointer-events:none}
+.pin.diamond{width:28px;height:28px;border:2.5px solid #fff;border-radius:50%;background:#1a73e8;box-shadow:0 1px 5px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:0}
+.pin.diamond.both{border-color:#f2b705}
+.pin.diamond svg{width:18px;height:18px;display:block;pointer-events:none}
 .pinGlyph{display:block;-webkit-text-stroke:1.5px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff,0 1px 3px rgba(0,0,0,.45)}
 .newBadge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#d93025!important;color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke-width:0!important;-webkit-text-stroke-color:transparent!important;font-size:9px;font-weight:800;line-height:1.4;font-family:system-ui,sans-serif;text-shadow:none!important;border-radius:999px;padding:1px 5px;letter-spacing:.3px;pointer-events:none;white-space:nowrap;z-index:2}
 .pinWrap{position:absolute;overflow:visible}
@@ -232,14 +235,15 @@ function renderRegion(){
   shown.forEach(p=>{
     if(!map)return;
     const el=document.createElement('button');
-    const star=p.added_by==='0.0_eun_',both=isBoth(p),home=p.category==='숙소',syringe=p.pin_icon==='syringe';
-    el.className='pin'+(home?' home'+(both?' both':''):syringe?' syringe'+(both?' both':''):both?' both':star?' star':'');
-    if(syringe){el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 2.2h4.4M12 2.2v2.8M8.4 5h7.2"/><path d="M9.6 5v9.3a2.4 2.4 0 0 0 2.4 2.4 2.4 2.4 0 0 0 2.4-2.4V5" fill="rgba(255,255,255,.3)"/><path d="M9.6 8.6h4.8M9.6 11.8h4.8" stroke-width="1.1"/><path d="M12 16.7v5.1"/></g></svg>';}
+    const star=p.added_by==='0.0_eun_',both=isBoth(p),home=p.category==='숙소',syringe=p.pin_icon==='syringe',diamond=p.pin_icon==='diamond';
+    el.className='pin'+(home?' home'+(both?' both':''):syringe?' syringe'+(both?' both':''):diamond?' diamond'+(both?' both':''):both?' both':star?' star':'');
+    if(diamond){el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"><path d="M7 3.5h10l4 5.5L12 20.5 3 9z"/><path d="M3 9h18M7 3.5 9.5 9 12 20.5M17 3.5 14.5 9 12 20.5" fill="none" stroke-width="1.1"/></g></svg>';}
+    else if(syringe){el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 2.2h4.4M12 2.2v2.8M8.4 5h7.2"/><path d="M9.6 5v9.3a2.4 2.4 0 0 0 2.4 2.4 2.4 2.4 0 0 0 2.4-2.4V5" fill="rgba(255,255,255,.3)"/><path d="M9.6 8.6h4.8M9.6 11.8h4.8" stroke-width="1.1"/><path d="M12 16.7v5.1"/></g></svg>';}
     else if(home){el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 3.4 11h2.3v9.2h4.9v-5.6h2.8v5.6h4.9V11h2.3L12 3.2z"/></svg>';}
     else{const glyph=(star||both?'★':'');
     if(glyph){const g=document.createElement('span');g.className='pinGlyph';g.textContent=glyph;el.appendChild(g);}}
     el.type='button';
-    if(home||syringe){/* 전용 아이콘 핀은 CSS 배경색 사용 */}
+    if(home||syringe||diamond){/* 전용 아이콘 핀은 CSS 배경색 사용 */}
     else if(star&&!both)el.style.color=colors[p.category]||'#666';else el.style.background=colors[p.category]||'#666';
     el.setAttribute('aria-label',p.name);
     if(isNew(p)){const bd=document.createElement('span');bd.className='newBadge';bd.textContent='NEW';el.classList.add('pinWrap');el.appendChild(bd);}
