@@ -756,7 +756,6 @@
   {
    "country": "일본",
    "region": "오사카",
-   "is_new": true,
    "name": "야키니쿠 리키마루 난바 미나토마치점",
    "category": "음식점",
    "area": "오사카 난바",
@@ -768,10 +767,27 @@
    "source": "https://maps.app.goo.gl/nkKLsaqAvC7MXoNz8?g_st=ic",
    "added_by": "in_0zz",
    "note": "평일 16:00~25:00(L.O.24:30), 토·일·공휴일 11:30~25:00 · 부정기 휴무(12/31~1/2 휴무) · JR 난바역 도보 1분 · 숙소(아파 난바 에키마에 타워)에서 약 150m, 도보 2~3분 · 기존 우메다 오하츠텐진점과 다른 지점"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "name": "야마토운수 난바 영업소",
+   "category": "구경거리",
+   "area": "오사카 난바 서쪽 사쿠라가와",
+   "summary": "마운자로 냉장 택배 수령 예정 (2월 22일쯤), 여권 지참",
+   "address": "오사카시 나니와구 사쿠라가와 3-8-59 시오미바시빌 (〒556-0022 大阪府大阪市浪速区桜川3丁目8-59 汐見橋ビル)",
+   "lat": 34.667469,
+   "lng": 135.485951,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=Yamato+Transport+Namba+Office+Osaka",
+   "source": "",
+   "added_by": "in_0zz",
+   "note": "매일 8:00~21:00 · 냉장 택배는 영업소 수령만 가능 · 수령 시 여권 지참",
+   "pin_icon": "syringe",
+   "is_new": true
   }
  ],
  "title": "일본 여행 지도",
- "updated_at": "2027-01-02 00:40",
+ "updated_at": "2027-01-02 07:27",
  "shopping_list": [
   {
    "item": "On 러닝화",
