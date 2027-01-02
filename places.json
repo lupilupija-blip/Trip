@@ -782,12 +782,28 @@
    "source": "",
    "added_by": "in_0zz",
    "note": "매일 8:00~21:00 · 냉장 택배는 영업소 수령만 가능 · 수령 시 여권 지참",
-   "pin_icon": "syringe",
+   "pin_icon": "syringe"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "name": "한큐 우메다 본점",
+   "category": "쇼핑",
+   "area": "오사카 우메다",
+   "summary": "영은 목걸이 후보 티파니·불가리·까르띠에·반클리프가 5층 주얼리 갤러리에 다 있음",
+   "address": "오사카시 기타구 가쿠다초 8-7 (〒530-8350 大阪府大阪市北区角田町8-7)",
+   "lat": 34.7028564,
+   "lng": 135.4986044,
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=Hankyu+Umeda+Main+Store+8-7+Kakudacho+Osaka",
+   "source": "",
+   "added_by": "in_0zz",
+   "note": "10:00~20:00 · 면세는 세금 포함 결제 후 출국 때 공항 세관 키오스크 확인 후 환급, 수수료는 매장 확인",
+   "pin_icon": "diamond",
    "is_new": true
   }
  ],
  "title": "일본 여행 지도",
- "updated_at": "2027-01-02 07:27",
+ "updated_at": "2027-01-02 07:38",
  "shopping_list": [
   {
    "item": "On 러닝화",
