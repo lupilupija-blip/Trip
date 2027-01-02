@@ -69,6 +69,11 @@ a{color:#4A0E18}
 .moveBox input[type=date]{width:100%;max-width:100%;font-size:16px;padding:13px 14px;border:1.5px solid #d9c39a;border-radius:12px;background:#fffdf7;color:#2b2118;-webkit-appearance:none;appearance:none;margin-top:8px}
 .deleteBtn{width:100%;border:1.5px solid #c9a0a0;background:none;color:#9c3a3a;border-radius:14px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}
 .formHint{font-size:13px;color:#7a6a5c;line-height:1.6;margin-top:12px}
+.syncBar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F3EDE0;border:1px solid #d9c39a;border-radius:14px;padding:10px 12px;margin-bottom:14px;font-size:13px}
+.syncBar .st{font-weight:700;color:#4A0E18}.syncBar .st.off{color:#7a6a5c}.syncBar .st.err{color:#9c3a3a}
+.syncBtn{flex:none;border:1.5px solid #b98a2f;background:#EFE6D2;color:#4A0E18;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer;font-size:13px}
+.formCard input[type=password]{width:100%;max-width:100%;font-size:16px;padding:13px 14px;border:1.5px solid #d9c39a;border-radius:12px;background:#fffdf7;color:#2b2118;-webkit-appearance:none;appearance:none}
+.steps{font-size:14px;line-height:1.75;margin:10px 0 0;padding-left:20px}
 @media(min-width:700px){.list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.list .card{margin:0}
 .detailCols{display:grid;grid-template-columns:5fr 6fr;gap:12px;align-items:start}
 .detailCols .detailPhoto{margin:0;max-height:520px}
@@ -78,11 +83,126 @@ a{color:#4A0E18}
 <body>
 <div id="app">불러오는 중…</div>
 <script>
-let DATA=null,REMOTE=null,view='stats',detail=null,addPhoto=null;
-const LOCAL_KEY='wineLocalBottles';
+let DATA=null,REMOTE=null,view='stats',detail=null,addPhoto=null,syncing=false,syncMsg='';
+const LOCAL_KEY='wineLocalBottles',OPS_KEY='winePendingOps',TOKEN_KEY='wineSyncToken',LASTSYNC_KEY='wineLastSync';
+const REPO='lupilupija-blip/Trip';
 function loadLocal(){try{const a=JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function saveLocal(a){localStorage.setItem(LOCAL_KEY,JSON.stringify(a))}
-function mergeData(){DATA={...REMOTE,bottles:[...(REMOTE.bottles||[]),...loadLocal()]}}
+function loadOps(){try{const a=JSON.parse(localStorage.getItem(OPS_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveOps(a){localStorage.setItem(OPS_KEY,JSON.stringify(a))}
+function getToken(){try{return localStorage.getItem(TOKEN_KEY)||''}catch(e){return''}}
+function applyOps(bottles,ops){
+ let out=bottles.map(b=>({...b}));
+ ops.forEach(op=>{
+  if(op.type==='delete')out=out.filter(b=>b.id!==op.id);
+  else if(op.type==='move'){const b=out.find(x=>x.id===op.id);if(b){b.status='done';b.drankDate=op.date;}}
+ });
+ return out;
+}
+function mergeData(){
+ const remote=applyOps(REMOTE.bottles||[],loadOps());
+ const ids=new Set(remote.map(b=>b.id));
+ DATA={...REMOTE,bottles:[...remote,...loadLocal().filter(b=>!ids.has(b.id))]};
+}
+function syncBar(){
+ const t=getToken(),last=localStorage.getItem(LASTSYNC_KEY)||'';
+ let txt,cls='st';
+ if(syncing)txt='동기화 중…';
+ else if(syncMsg){txt=syncMsg;cls='st err';}
+ else if(!t){txt='동기화 꺼짐 · 이 기기에만 저장돼요';cls='st off';}
+ else txt='동기화 켜짐'+(last?' · 마지막 성공 '+last:'');
+ return `<div class="syncBar"><span class="${cls}">${esc(txt)}</span><button class="syncBtn" onclick="go('sync')">동기화 설정</button></div>`;
+}
+function b64encodeUtf8(str){return btoa(unescape(encodeURIComponent(str)))}
+function b64decodeUtf8(b64){return decodeURIComponent(escape(atob(b64.replace(/\n/g,''))))}
+async function gh(path,opts={}){
+ const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/'+path,{
+  ...opts,cache:'no-store',
+  headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+getToken(),'X-GitHub-Api-Version':'2022-11-28',...(opts.headers||{})}});
+ return r;
+}
+function ensureIds(bottles){
+ bottles.forEach((b,i)=>{
+  if(!b.id)b.id='orig-'+(b.name||'wine').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+(b.vintage||'nv')+'-'+i;
+ });
+ return bottles;
+}
+async function uploadPhoto(bottle){
+ if(!bottle.photo||!bottle.photo.startsWith('data:'))return bottle.photo||null;
+ const fname='wine-photo-'+bottle.id.replace(/[^a-zA-Z0-9-]/g,'')+'.jpg';
+ const base64=bottle.photo.split(',')[1];
+ let sha=null;
+ const chk=await gh(fname+'?ref=main');
+ if(chk.ok)sha=(await chk.json()).sha;
+ const body={message:'wine photo '+bottle.id,content:base64,branch:'main'};
+ if(sha)body.sha=sha;
+ const r=await gh(fname,{method:'PUT',body:JSON.stringify(body)});
+ if(!r.ok)throw new Error('사진 업로드 실패 ('+r.status+')');
+ return fname;
+}
+async function syncNow(manual){
+ if(!getToken()||syncing)return;
+ syncing=true;syncMsg='';render();
+ try{
+  for(let attempt=0;attempt<2;attempt++){
+   const r=await gh('wine.json?ref=main');
+   if(r.status===401||r.status===403)throw new Error('토큰이 올바르지 않거나 권한이 없어요');
+   if(!r.ok)throw new Error('wine.json 불러오기 실패 ('+r.status+')');
+   const meta=await r.json();
+   const latest=JSON.parse(b64decodeUtf8(meta.content));
+   let bottles=ensureIds(latest.bottles||[]);
+   bottles=applyOps(bottles,loadOps());
+   const ids=new Set(bottles.map(b=>b.id));
+   for(const lb of loadLocal()){
+    if(ids.has(lb.id))continue;
+    const copy={...lb};delete copy.local;
+    copy.photo=await uploadPhoto(copy);
+    bottles.push(copy);ids.add(copy.id);
+   }
+   const now=new Date();
+   const stamp=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+   const out={...latest,updated_at:stamp,bottles};
+   const put=await gh('wine.json',{method:'PUT',body:JSON.stringify({
+    message:'wine sync '+stamp,content:b64encodeUtf8(JSON.stringify(out,null,1)),sha:meta.sha,branch:'main'})});
+   if(put.status===409&&attempt===0)continue;
+   if(!put.ok)throw new Error('저장 실패 ('+put.status+')');
+   REMOTE=out;saveLocal([]);saveOps([]);
+   localStorage.setItem(LASTSYNC_KEY,stamp.slice(5));
+   syncMsg='';
+   break;
+  }
+ }catch(e){
+  syncMsg='동기화 실패 · 이 기기에 보관 중 ('+(e.message||e)+')';
+ }
+ syncing=false;mergeData();render();
+}
+function maybeSync(){if(getToken())syncNow(false)}
+function syncView(){
+ const t=getToken(),last=localStorage.getItem(LASTSYNC_KEY)||'';
+ return `<button class="back" onclick="go('stats')">← 통계</button><h1>동기화 설정</h1>
+ <div class="sub">토큰을 넣어두면 추가한 와인이 Git에 저장돼 아이폰·아이패드에서 같이 보여요. 토큰은 이 기기에만 저장돼요.</div>
+ ${syncBar()}
+ <div class="card detailCard formCard">
+ <label for="tokenInput">GitHub 토큰</label>
+ <input type="password" id="tokenInput" placeholder="${t?'저장된 토큰이 있어요 (바꾸려면 새로 입력)':'github_pat_…'}" autocomplete="off">
+ <button class="saveBtn" onclick="saveToken()">토큰 저장하고 동기화</button>
+ ${t?`<button class="syncBtn" style="width:100%;margin-top:10px;padding:13px" onclick="syncNow(true)">지금 동기화</button>
+ <button class="deleteBtn" onclick="removeToken()">이 기기에서 토큰 지우기</button>`:''}
+ <div class="formHint">토큰 만드는 법: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access는 Only select repositories에서 Trip만, Permissions의 Contents를 Read and write로 골라주세요.</div>
+ </div>
+ <div class="ver">동기화 v2027-01-02</div>`;
+}
+async function saveToken(){
+ const v=document.getElementById('tokenInput').value.trim();
+ if(v)localStorage.setItem(TOKEN_KEY,v);
+ if(!getToken()){alert('토큰을 입력해 주세요.');return;}
+ await syncNow(true);
+ if(!syncMsg){view='stats';render();}
+}
+function removeToken(){
+ if(!confirm('이 기기에서 토큰을 지울까요? 이미 동기화된 와인은 그대로 남아요.'))return;
+ localStorage.removeItem(TOKEN_KEY);syncMsg='';render();
+}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const CAT={red:'레드',white:'화이트',sparkling:'스파클링',whisky:'위스키',other:'기타'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -107,7 +227,7 @@ function stats(){
   taste:`<h2>맛 프로필 평균</h2>${taste.map(([l,r,v])=>v==null?'':tasteBar(l,r,Math.round(v*10)/10)).join('')}`
  };
  const order=statOrder();
- return `<h1>내 와인 통계</h1><div class="sub">마신 와인 ${done.length}병 · 마실 와인 ${pend.length}병 · 평균 ${scores.length?avg(scores).toFixed(1):'-'}점 · 업데이트 ${esc(DATA.updated_at||'')}</div>
+ return `${syncBar()}<h1>내 와인 통계</h1><div class="sub">마신 와인 ${done.length}병 · 마실 와인 ${pend.length}병 · 평균 ${scores.length?avg(scores).toFixed(1):'-'}점 · 업데이트 ${esc(DATA.updated_at||'')}</div>
  <div class="btns"><button class="btn primary" onclick="go('done')">마신 와인<small>${done.length}병 기록됨 →</small></button>
  <button class="btn" onclick="go('pending')">마실 와인<small>구매 후 아직 안 마신 ${pend.length}병 →</small></button></div>
  ${order.map((key,i)=>`<div class="card" data-stat="${key}">${cards[key].replace(/<h2>(.*?)<\/h2>/,(m,t)=>`<div class="cardHead"><h2>${t}</h2><div class="moveBtns"><button class="moveBtn" aria-label="위로 이동" ${i===0?'disabled':''} onclick="moveStat('${key}',-1)">↑</button><button class="moveBtn" aria-label="아래로 이동" ${i===order.length-1?'disabled':''} onclick="moveStat('${key}',1)">↓</button></div></div>`)}</div>`).join('')}`;
@@ -140,6 +260,7 @@ function list(status){
   const kb=sk==='score'?b.score:sk==='price'?b.priceKrw:(db?Date.parse(db):null);
   if(ka==null&&kb==null)return 0;if(ka==null)return 1;if(kb==null)return -1;return (ka-kb)*dir;});
  return `<button class="back" onclick="go('stats')">← 통계</button><h1>${status==='done'?'마신 와인':'마실 와인'}</h1><div class="sub">${items.length}병 · 선택된 정렬을 다시 누르면 순서가 뒤집혀요</div>
+ ${status!=='done'?syncBar():''}
  ${status!=='done'?`<button class="addBtn" onclick="openAdd()">＋ 마실 와인 추가하기</button>`:''}
  <div class="sortRow">${[['date',status==='done'?'마신날짜':'구입날짜'],['score','평점'],['price','가격']].map(([k,l])=>`<button class="sortBtn ${sk===k?'on':''}" onclick="setSort('${k}')">${l}${sk===k?(dir===1?' ↑':' ↓'):''}</button>`).join('')}</div>
  <div class="list">${items.map(b=>{const i=DATA.bottles.indexOf(b);
@@ -147,7 +268,7 @@ function list(status){
   const line2=[b.score!=null?`<span class="score">★ ${b.score}</span>`:'',won(b.priceKrw),b.drankDate?'마신 날 '+b.drankDate:'',(!b.drankDate&&b.acquiredDate)?'구입 '+b.acquiredDate:''].filter(Boolean).join(' · ');
   return `<div class="card bottle" onclick="openDetail(${i})">${b.photo?`<img class="thumb" src="${esc(b.photo)}" alt="">`:''}<div class="name">${esc(b.name)}${b.vintage?' '+b.vintage:''}${b.local?'<span class="localBadge">이 기기</span>':''}</div>
  <div class="meta">${line1}${line2?'<br>'+line2:''}</div></div>`}).join('')||'<div class="card">아직 없어요. 추가하기 버튼으로 첫 병을 넣어보세요.</div>'}</div>
- ${status!=='done'?'<div class="ver">추가 기능 v2027-01-02 · 추가한 와인은 이 기기에 저장돼요</div>':''}`;
+ ${status!=='done'?'<div class="ver">추가 기능 v2027-01-02 · 동기화 v2027-01-02</div>':''}`;
 }
 function detailView(){
  const b=DATA.bottles[detail];
@@ -166,13 +287,13 @@ function detailView(){
  <div class="detailHead"><h1>${esc(b.name)}</h1>
  <div class="badges">${b.vintage?`<span class="badge">${b.vintage}</span>`:''}<span class="badge">${CAT[b.category]||b.category}</span>${b.score!=null?`<span class="badge scoreBadge">★ ${b.score}</span>`:''}${round?`<span class="badge">${round.slice(3)}</span>`:''}</div></div>
  ${b.photo?`<div class="detailCols"><img class="detailPhoto" src="${esc(b.photo)}" alt="">${info}</div>`:info}
- ${b.local&&b.status!=='done'?`<div class="card detailCard moveBox" style="margin-top:12px"><h2>마셨다면</h2>
+ ${(b.local||b.source==='page')&&b.status!=='done'?`<div class="card detailCard moveBox" style="margin-top:12px"><h2>마셨다면</h2>
  <div class="meta">마신 날짜를 고르고 버튼을 누르면 마신 와인으로 옮겨져요.</div>
  <input type="date" id="drankDateInput" value="${todayStr()}">
  <button class="saveBtn" onclick="moveToDone('${b.id}')">마신 와인으로 옮기기</button></div>`:''}
  ${[b.tasteBold,b.tasteTannic,b.tasteSweet,b.tasteAcidic].some(v=>v!=null)?`<div class="card detailCard" style="margin-top:12px"><h2>맛 프로필</h2>${tasteBar('Light','Bold',b.tasteBold)}${tasteBar('Smooth','Tannic',b.tasteTannic)}${tasteBar('Dry','Sweet',b.tasteSweet)}${tasteBar('Soft','Acidic',b.tasteAcidic)}</div>`:''}
  ${b.note?`<div class="card detailCard"><h2>특징 메모</h2><p class="noteText">${esc(b.note)}</p></div>`:''}
- ${b.local?`<button class="deleteBtn" onclick="deleteLocal('${b.id}')">이 기록 삭제</button>`:''}
+ ${(b.local||b.source==='page')?`<button class="deleteBtn" onclick="deleteLocal('${b.id}')">이 기록 삭제</button>`:''}
  <div class="ver">상세 화면 v2027-01-02-2</div>`;
 }
 function addView(){
@@ -194,7 +315,7 @@ function addView(){
  <label for="addPrice">가격 (원)</label>
  <input type="number" id="addPrice" inputmode="numeric" min="0" placeholder="예: 45000">
  <button class="saveBtn" onclick="saveAdd()">마실 와인에 추가</button>
- <div class="formHint">추가한 와인은 이 기기(아이폰/아이패드 각각)에 저장돼요. 마신 뒤 목록에서 눌러 마신 날짜를 고르면 마신 와인으로 옮겨져요.</div>
+ <div class="formHint">동기화 토큰이 있으면 Git에 저장돼 아이폰·아이패드에서 같이 보여요. 토큰이 없으면 이 기기에만 저장돼요.</div>
  </div>
  <div class="ver">추가 기능 v2027-01-02</div>`;
 }
@@ -221,7 +342,7 @@ function saveAdd(){
  const date=document.getElementById('addDate').value||todayStr();
  const priceRaw=document.getElementById('addPrice').value;
  const price=priceRaw===''?null:Math.max(0,Math.round(Number(priceRaw)));
- const bottle={id:'local-'+Date.now(),local:true,name,category:'other',vintage:null,region:'',grape:'',
+ const bottle={id:'local-'+Date.now(),local:true,source:'page',name,category:'other',vintage:null,region:'',grape:'',
   score:null,vivino:null,priceKrw:isNaN(price)?null:price,acquiredDate:date,drankDate:null,
   tasteBold:null,tasteTannic:null,tasteSweet:null,tasteAcidic:null,note:'',status:'pending',photo:addPhoto||null};
  const arr=loadLocal();arr.push(bottle);
@@ -231,28 +352,30 @@ function saveAdd(){
    catch(e2){alert('저장 공간이 부족해요.');return;}}
   else{alert('저장 공간이 부족해요.');return;}
  }
- addPhoto=null;mergeData();view='pending';render();
+ addPhoto=null;mergeData();view='pending';render();maybeSync();
 }
 function moveToDone(id){
  const input=document.getElementById('drankDateInput');
  const date=(input&&input.value)||todayStr();
- const arr=loadLocal(),b=arr.find(x=>x.id===id);if(!b)return;
- b.status='done';b.drankDate=date;
- try{saveLocal(arr);}catch(e){alert('저장에 실패했어요.');return;}
- mergeData();view='done';render();
+ const arr=loadLocal(),b=arr.find(x=>x.id===id);
+ if(b){b.status='done';b.drankDate=date;
+  try{saveLocal(arr);}catch(e){alert('저장에 실패했어요.');return;}}
+ else{const ops=loadOps();ops.push({type:'move',id,date});saveOps(ops);}
+ mergeData();view='done';render();maybeSync();
 }
 function deleteLocal(id){
  if(!confirm('이 기록을 삭제할까요?'))return;
- saveLocal(loadLocal().filter(x=>x.id!==id));
- mergeData();view='pending';render();
+ if(loadLocal().some(x=>x.id===id))saveLocal(loadLocal().filter(x=>x.id!==id));
+ else{const ops=loadOps();ops.push({type:'delete',id});saveOps(ops);}
+ mergeData();view='pending';render();maybeSync();
 }
-function render(){document.getElementById('app').innerHTML=view==='stats'?stats():view==='detail'?detailView():view==='add'?addView():list(view);window.scrollTo(0,0)}
+function render(){document.getElementById('app').innerHTML=view==='stats'?stats():view==='detail'?detailView():view==='add'?addView():view==='sync'?syncView():list(view);window.scrollTo(0,0)}
 function go(v){view=v;render()}
 function openDetail(i){detail=i;view='detail';render()}
 fetch('https://api.github.com/repos/lupilupija-blip/Trip/contents/wine.json?ref=main&t='+Date.now(),{headers:{'Accept':'application/vnd.github.raw+json'},cache:'no-store'})
 .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
 .catch(()=>fetch('wine.json?v='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}))
-.then(d=>{REMOTE=d;mergeData();render();})
+.then(d=>{REMOTE=d;mergeData();render();if(getToken()&&(loadLocal().length||loadOps().length))syncNow(false);})
 .catch(e=>{document.getElementById('app').textContent='데이터를 불러오지 못했어요. 새로고침해 주세요.';});
 </script>
 </body>
