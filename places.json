@@ -798,12 +798,28 @@
    "source": "",
    "added_by": "in_0zz",
    "note": "10:00~20:00 · 면세는 세금 포함 결제 후 출국 때 공항 세관 키오스크 확인 후 환급, 수수료는 매장 확인 · 영은 1순위: 불가리",
-   "pin_icon": "diamond",
+   "pin_icon": "diamond"
+  },
+  {
+   "country": "일본",
+   "region": "오사카",
+   "name": "울트라마켓 위스키",
+   "category": "쇼핑",
+   "area": "오사카 니폰바시",
+   "summary": "니폰바시 리쿼샵, 2층 위스키·사케와 유료 시음 코너, 한국어 가능 직원",
+   "address": "오사카시 나니와구 니폰바시 4-8-10 산코빌딩 (〒556-0005 大阪府大阪市浪速区日本橋4-8-10 三鑛ビル)",
+   "lat": 34.659735,
+   "lng": 135.506007,
+   "google_maps": "https://maps.app.goo.gl/hRMom2uUANoMkDMx9",
+   "source": "",
+   "added_by": "in_0zz",
+   "note": "매일 11:00~19:30 · 1층 드럭스토어/잡화, 2층 주류 · 면세 가능",
+   "pin_icon": "bottle",
    "is_new": true
   }
  ],
  "title": "일본 여행 지도",
- "updated_at": "2027-01-02 07:55",
+ "updated_at": "2027-01-02 08:29",
  "shopping_list": [
   {
    "item": "On 러닝화",
