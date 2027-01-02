@@ -41,8 +41,24 @@ h1{font-family:"Nanum Myeongjo","Apple SD Gothic Neo",serif;font-size:30px;margi
 .track i{position:absolute;left:0;top:0;height:100%;background:#b98a2f;border-radius:5px}
 .track b{position:absolute;top:50%;width:20px;height:20px;background:#F3EDE0;border:3px solid #4A0E18;border-radius:50%;transform:translate(-50%,-50%)}
 a{color:#4A0E18}
-.thumb{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px}.detailPhoto{width:100%;max-height:420px;object-fit:cover;border-radius:16px;margin-bottom:12px}.sortRow{display:flex;gap:8px;margin-bottom:12px}.sortBtn{flex:1;padding:12px;border-radius:12px;border:2px solid #b98a2f;background:#EFE6D2;font-weight:700;cursor:pointer}.sortBtn.on{background:#4A0E18;color:#fff;border-color:#4A0E18}
-@media(min-width:700px){.list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.list .card{margin:0}}
+.thumb{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px}.sortRow{display:flex;gap:8px;margin-bottom:12px}.sortBtn{flex:1;padding:12px;border-radius:12px;border:2px solid #b98a2f;background:#EFE6D2;font-weight:700;cursor:pointer}.sortBtn.on{background:#4A0E18;color:#fff;border-color:#4A0E18}
+.detailHead{margin-bottom:12px}.detailHead h1{font-size:28px;line-height:1.25;word-break:keep-all}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.badge{border:1px solid #b98a2f;background:#EFE6D2;color:#4A0E18;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.badge.scoreBadge{background:#4A0E18;border-color:#4A0E18;color:#f3d9a4}
+.detailPhoto{width:100%;max-height:420px;object-fit:contain;background:#EFE6D2;border:1px solid #d9c39a;border-radius:18px;margin-bottom:12px;display:block}
+.detailCard{border:1px solid #d9c39a}
+.infoGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.infoGrid .k{font-size:12px;color:#7a6a5c;margin-bottom:3px}
+.infoGrid .v{font-size:16px;font-weight:700;word-break:keep-all}
+.infoGrid .v.big{font-family:"Nanum Myeongjo",serif;font-size:26px;color:#4A0E18}
+.vivinoLink{display:inline-block;margin-top:16px;border:2px solid #b98a2f;background:#EFE6D2;border-radius:12px;padding:10px 16px;font-weight:700;text-decoration:none}
+.noteText{line-height:1.75;font-size:16px;margin:10px 0 2px;word-break:keep-all;white-space:pre-wrap}
+.ver{color:#a08b76;font-size:11px;text-align:center;margin-top:18px}
+@media(min-width:700px){.list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.list .card{margin:0}
+.detailCols{display:grid;grid-template-columns:5fr 6fr;gap:12px;align-items:start}
+.detailCols .detailPhoto{margin:0;max-height:520px}
+.detailCols .card{margin:0}}
 </style>
 </head>
 <body>
@@ -109,13 +125,23 @@ function list(status){
 }
 function detailView(){
  const b=DATA.bottles[detail];
+ const same=DATA.bottles.filter(x=>x.name===b.name&&x.vintage===b.vintage);
+ const round=same.length>1?` · ${same.indexOf(b)+1}번째 기록`:'';
+ const info=`<div class="card detailCard"><div class="infoGrid">
+ <div><div class="k">내 점수</div><div class="v big">${b.score!=null?'★ '+b.score:'-'}</div></div>
+ <div><div class="k">Vivino</div><div class="v big">${b.vivino??'-'}</div></div>
+ <div><div class="k">지역</div><div class="v">${esc(b.region||'-')}</div></div>
+ <div><div class="k">품종</div><div class="v">${esc(b.grape||'-')}</div></div>
+ <div><div class="k">가격</div><div class="v">${won(b.priceKrw)||'-'}</div></div>
+ <div><div class="k">마신 날</div><div class="v">${b.drankDate||'-'}</div></div></div>
+ <a class="vivinoLink" href="https://www.vivino.com/search/wines?q=${encodeURIComponent(b.name)}" target="_blank" rel="noopener">Vivino에서 검색 →</a></div>`;
  return `<button class="back" onclick="go('${b.status==='done'?'done':'pending'}')">← 목록</button>
- <h1>${esc(b.name)}</h1><div class="sub">${b.vintage||''} · ${CAT[b.category]||b.category}</div>${b.photo?`<img class="detailPhoto" src="${esc(b.photo)}" alt="">`:''}
- <div class="card"><div class="meta">지역 ${esc(b.region||'-')}<br>품종 ${esc(b.grape||'-')}<br>
- 내 점수 ${b.score??'-'}${b.vivino!=null?' · Vivino '+b.vivino:''}<br>가격 ${won(b.priceKrw)||'-'}<br>마신 날 ${b.drankDate||'-'}</div>
- <p><a href="https://www.vivino.com/search/wines?q=${encodeURIComponent(b.name)}" target="_blank" rel="noopener">Vivino에서 검색</a></p></div>
- <div class="card"><h2>맛 프로필</h2>${tasteBar('Light','Bold',b.tasteBold)}${tasteBar('Smooth','Tannic',b.tasteTannic)}${tasteBar('Dry','Sweet',b.tasteSweet)}${tasteBar('Soft','Acidic',b.tasteAcidic)}</div>
- ${b.note?`<div class="card"><h2>특징 메모</h2><p>${esc(b.note)}</p></div>`:''}`;
+ <div class="detailHead"><h1>${esc(b.name)}</h1>
+ <div class="badges">${b.vintage?`<span class="badge">${b.vintage}</span>`:''}<span class="badge">${CAT[b.category]||b.category}</span>${b.score!=null?`<span class="badge scoreBadge">★ ${b.score}</span>`:''}${round?`<span class="badge">${round.slice(3)}</span>`:''}</div></div>
+ ${b.photo?`<div class="detailCols"><img class="detailPhoto" src="${esc(b.photo)}" alt="">${info}</div>`:info}
+ <div class="card detailCard" style="margin-top:12px"><h2>맛 프로필</h2>${tasteBar('Light','Bold',b.tasteBold)}${tasteBar('Smooth','Tannic',b.tasteTannic)}${tasteBar('Dry','Sweet',b.tasteSweet)}${tasteBar('Soft','Acidic',b.tasteAcidic)}</div>
+ ${b.note?`<div class="card detailCard"><h2>특징 메모</h2><p class="noteText">${esc(b.note)}</p></div>`:''}
+ <div class="ver">상세 화면 v2027-01-02</div>`;
 }
 function render(){document.getElementById('app').innerHTML=view==='stats'?stats():view==='detail'?detailView():list(view);window.scrollTo(0,0)}
 function go(v){view=v;render()}
